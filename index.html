@@ -1,14 +1,38 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/abstract-shape.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>David | Portfolio</title>
-    <script type="module" crossorigin src="/assets/index-CNJLnFEq.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DMm07Kcc.css">
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dávid Cseresznyés — Software Developer</title>
+        <meta
+            name="description"
+            content="Portfolio of Dávid Cseresznyés, software developer and Computer Science student. Full-stack and backend development with TypeScript, Node.js and Vue."
+        />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+        />
+        <script>
+            // Set the theme before first paint to avoid a flash. Uses the same key/values as useDark (src/theme.ts).
+            (function () {
+                try {
+                    var t = localStorage.getItem('vueuse-color-scheme');
+                    if (t !== 'light' && t !== 'dark') {
+                        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    }
+                    document.documentElement.dataset.theme = t;
+                } catch (e) {}
+            })();
+        </script>
+      <script type="module" crossorigin src="/assets/index-sf0GeVGJ.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-Bzt980bd.css">
+    </head>
+    <body>
+        <div id="app"></div>
+        <noscript>This site needs JavaScript enabled.</noscript>
+    </body>
 </html>
