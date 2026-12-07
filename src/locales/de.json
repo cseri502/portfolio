@@ -24,21 +24,20 @@
     "hero": {
         "name": "Dávid Cseresznyés",
         "role": "Softwareentwickler",
-        "tagline": "Full-Stack- und Backend-Entwicklung. Informatikstudent (BSc) im letzten Studienjahr an der Universität Debrecen.",
         "projects": "ls ./projekte",
         "contact": "cat kontakt.txt"
     },
     "about": {
         "title": "über mich",
         "paragraphs": [
-            "Ich bin Softwareentwickler und Informatikstudent (BSc) im letzten Studienjahr, mit über 4 Jahren praktischer Erfahrung in der Full-Stack- und Backend-Entwicklung.",
-            "Meistens entwickle ich Node.js-Services in TypeScript: HTTP-APIs, serverseitige Anwendungslogik und die Integrationsschichten dazwischen. Außerdem arbeite ich mit Spring Boot in Java und Kotlin und habe LLM-Funktionen über die Gemini-API integriert.",
+            "Ich bin Softwareentwickler und Informatikstudent (BSc) im letzten Studienjahr, mit über vier Jahren praktischer Erfahrung in der Full-Stack- und Backend-Entwicklung.",
+            "Meistens entwickle ich Node.js-Services in TypeScript: HTTP-APIs, serverseitige Anwendungslogik und die Integrationsschichten dazwischen. Außerdem bin ich mit Spring Boot in Java und Kotlin vertraut und habe LLM-Funktionen über die Gemini-API integriert.",
             "Durch meinen Hintergrund in der IT-Systemadministration denke ich auch an die Netzwerke und die Infrastruktur, auf denen der Code läuft. Ich interessiere mich sehr für KI und Cloud-Technologien — in meiner Freizeit habe ich ein modulares Deep-Learning-Framework von Grund auf in C# gebaut."
         ]
     },
     "skills": {
         "title": "kenntnisse",
-        "spokenTitle": "sprachen",
+        "spokenTitle": "gesprochene sprachen",
         "groups": {
             "languages": "sprachen",
             "backend": "backend",
@@ -56,15 +55,15 @@
     },
     "academy": {
         "title": "lehre",
-        "intro": "In meiner Freizeit unterrichte ich gelegentlich an der Universität. Im {semester} leite ich die Übungen zu Webtechnologien an der Universität Debrecen für Informatikstudierende im zweiten Jahr.",
+        "intro": "Neben meinem Studium unterrichte ich an der Universität Debrecen. Im {semester} leite ich die Übungen zu Webtechnologien für Informatikstudierende im zweiten Jahr.",
         "role": "Übungsleiter",
         "course": "Webtechnologien",
         "where": "Universität Debrecen, Fakultät für Informatik",
         "semester": "Wintersemester 2026/27",
         "topics": [
-            "Strukturiertes Markup und responsives Styling mit XML, HTML und CSS — moderne Layouts und semantisches Web.",
+            "Strukturiertes Markup und responsives Styling mit XML, HTML und CSS — moderne Layouts und semantische Webpraktiken.",
             "Clientseitiges Scripting mit JavaScript: DOM-Events, Formularverarbeitung und dynamische Validierung.",
-            "Praktische Laborübungen, Bewertung von Aufgaben und Code-Reviews."
+            "Praktische Laborübungen, Bewertung praktischer Aufgaben und Code-Reviews."
         ]
     },
     "certificates": {
@@ -128,7 +127,7 @@
         "intro": "Hast du ein Projekt im Kopf oder möchtest zusammenarbeiten? Hier findest du mich:"
     },
     "footer": {
-        "text": "Hergestellt mit viel 💖 und etwas ☕.",
+        "text": "Gemacht mit viel 💖 und etwas ☕.",
         "top": "nach oben"
     }
 }

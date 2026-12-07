@@ -24,15 +24,14 @@
     "hero": {
         "name": "Cseresznyés Dávid",
         "role": "Szoftverfejlesztő",
-        "tagline": "Full-stack és backend fejlesztés. Végzős programtervező informatikus hallgató a Debreceni Egyetemen.",
         "projects": "ls ./projektek",
         "contact": "cat kapcsolat.txt"
     },
     "about": {
         "title": "rólam",
         "paragraphs": [
-            "Szoftverfejlesztő és végzős programtervező informatikus BSc hallgató vagyok, több mint 4 év gyakorlati tapasztalattal full-stack és backend fejlesztésben.",
-            "Munkám nagy része Node.js szolgáltatások fejlesztése TypeScriptben: HTTP API-k, szerveroldali üzleti logika és az ezeket összekötő integrációs rétegek. Otthonosan mozgok a Spring Bootban Java és Kotlin nyelven is, valamint a Gemini API-n keresztül integráltam LLM-képességeket.",
+            "Szoftverfejlesztő és végzős programtervező informatikus BSc hallgató vagyok, több mint négy év gyakorlati tapasztalattal full-stack és backend fejlesztésben.",
+            "Munkám nagy része Node.js szolgáltatások fejlesztése TypeScriptben: HTTP API-k, szerveroldali alkalmazáslogika és az ezeket összekötő integrációs rétegek. Otthonosan mozgok a Spring Bootban Java és Kotlin nyelven is, valamint a Gemini API-n keresztül integráltam LLM-képességeket.",
             "Rendszerüzemeltetői hátteremnek köszönhetően a hálózatokra és az infrastruktúrára is gondolok, amin a kód fut. Erősen érdekel a mesterséges intelligencia és a felhőtechnológia — szabadidőmben nulláról írtam egy moduláris deep learning keretrendszert C#-ban."
         ]
     },
@@ -56,7 +55,7 @@
     },
     "academy": {
         "title": "oktatás",
-        "intro": "Szabadidőmben néha egyetemen is tanítok. A {semester}ben a Debreceni Egyetemen vagyok gyakorlatvezető a Webtechnológiák tárgyon, másodéves programtervező informatikus hallgatóknak.",
+        "intro": "Tanulmányaim mellett a Debreceni Egyetemen tanítok. A {semester}ben gyakorlatvezető vagyok a Webtechnológiák tárgyon, másodéves programtervező informatikus hallgatóknak.",
         "role": "Gyakorlatvezető",
         "course": "Webtechnológiák",
         "where": "Debreceni Egyetem, Informatikai Kar",

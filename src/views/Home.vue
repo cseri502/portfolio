@@ -52,7 +52,6 @@ const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === 
                     aria-hidden="true"
                 ></span>
             </p>
-            <p class="mt-6 max-w-[60ch] text-muted">{{ t('hero.tagline') }}</p>
             <p class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
                 <CmdLink to="/projects">{{ t('hero.projects') }}</CmdLink>
                 <CmdLink to="/#contact">{{ t('hero.contact') }}</CmdLink>

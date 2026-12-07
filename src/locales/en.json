@@ -24,14 +24,13 @@
     "hero": {
         "name": "Dávid Cseresznyés",
         "role": "Software Developer",
-        "tagline": "Full-stack & backend development. Final-year BSc Computer Science student at the University of Debrecen.",
         "projects": "ls ./projects",
         "contact": "cat contact.txt"
     },
     "about": {
         "title": "about",
         "paragraphs": [
-            "I'm a software developer and final-year BSc Computer Science student with 4+ years of hands-on experience in full-stack and backend development.",
+            "I'm a software developer and final-year BSc Computer Science student with over four years of hands-on experience in full-stack and backend development.",
             "Most of my work is building Node.js services in TypeScript: HTTP APIs, server-side application logic and the integration layers between them. I'm also comfortable with Spring Boot in both Java and Kotlin, and I've integrated LLM capabilities via the Gemini API.",
             "My background in IT system administration means I also think about the networks and infrastructure the code runs on. I have a strong interest in AI and cloud technologies — in my spare time I built a modular deep learning framework from scratch in C#."
         ]
@@ -56,7 +55,7 @@
     },
     "academy": {
         "title": "academy",
-        "intro": "In my free time I sometimes teach at university. In the {semester} I'm a lab instructor for Web Technologies at the University of Debrecen, working with second-year Computer Science students.",
+        "intro": "Alongside my studies, I teach at the University of Debrecen. In the {semester} I'm a lab instructor for Web Technologies, working with second-year Computer Science students.",
         "role": "Lab Instructor",
         "course": "Web Technologies",
         "where": "University of Debrecen, Faculty of Informatics",
