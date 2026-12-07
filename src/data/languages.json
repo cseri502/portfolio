@@ -1,0 +1,26 @@
+[
+    {
+        "name": {
+            "en": "Hungarian",
+            "hu": "Magyar",
+            "de": "Ungarisch"
+        },
+        "level": {
+            "en": "native",
+            "hu": "anyanyelv",
+            "de": "Muttersprache"
+        }
+    },
+    {
+        "name": {
+            "en": "English",
+            "hu": "Angol",
+            "de": "Englisch"
+        },
+        "level": {
+            "en": "C1 (Complex Exam)",
+            "hu": "C1 (Complex nyelvvizsga)",
+            "de": "C1 (Complex-Prüfung)"
+        }
+    }
+]

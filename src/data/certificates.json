@@ -1,0 +1,116 @@
+{
+    "categories": [
+        "all",
+        "networking",
+        "development",
+        "it",
+        "ai"
+    ],
+    "items": [
+        {
+            "name": "Introduction to Networks",
+            "issuer": "Cisco CCNA",
+            "year": 2022,
+            "file": "CCNA_R-S-_Introduction_to_Networks_certificate.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "Routing and Switching Essentials",
+            "issuer": "Cisco CCNA",
+            "year": 2022,
+            "file": "CCNA_R-S-_Routing_and_Switching_Essentials_certificate.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "Scaling Networks",
+            "issuer": "Cisco CCNA",
+            "year": 2023,
+            "file": "CCNA_R-S-_Scaling_Networks_certificate.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "Connecting Networks",
+            "issuer": "Cisco CCNA",
+            "year": 2023,
+            "file": "CCNA_R-S-_Connecting_Networks_certificate.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "HTML and CSS",
+            "issuer": "Certiport ITS",
+            "year": 2025,
+            "file": "Cert62865252306.pdf",
+            "category": "development"
+        },
+        {
+            "name": "JavaScript",
+            "issuer": "Certiport ITS",
+            "year": 2025,
+            "file": "Cert89412100609.pdf",
+            "category": "development"
+        },
+        {
+            "name": "Python",
+            "issuer": "Certiport ITS",
+            "year": 2025,
+            "file": "Cert83853654138.pdf",
+            "category": "development"
+        },
+        {
+            "name": "Java",
+            "issuer": "Certiport ITS",
+            "year": 2026,
+            "file": "Cert91162610320.pdf",
+            "category": "development"
+        },
+        {
+            "name": "HTML5 Application Development",
+            "issuer": "Certiport ITS",
+            "year": 2025,
+            "file": "Cert6466175417.pdf",
+            "category": "development"
+        },
+        {
+            "name": "Device Configuration and Management",
+            "issuer": "Certiport ITS",
+            "year": 2025,
+            "file": "Cert50761751679.pdf",
+            "category": "it"
+        },
+        {
+            "name": "Cybersecurity",
+            "issuer": "Certiport ITS",
+            "year": 2026,
+            "file": "Cert89364340988.pdf",
+            "category": "it"
+        },
+        {
+            "name": "Networking",
+            "issuer": "Certiport ITS",
+            "year": 2026,
+            "file": "Cert7196369199.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "Network Security",
+            "issuer": "Certiport ITS",
+            "year": 2026,
+            "file": "Cert5151083122.pdf",
+            "category": "networking"
+        },
+        {
+            "name": "IT Essentials: PC Hardware and Software",
+            "issuer": "Cisco",
+            "year": 2021,
+            "file": "IT_Essentials_certificate.pdf",
+            "category": "it"
+        },
+        {
+            "name": "Fundamentals of Deep Learning",
+            "issuer": "NVIDIA",
+            "year": 2026,
+            "file": "DEIK_Fundamentals_of_Deep_Learning_Certificate.pdf",
+            "category": "ai"
+        }
+    ]
+}

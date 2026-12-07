@@ -1,0 +1,59 @@
+[
+    {
+        "start": 2024,
+        "end": null,
+        "degree": {
+            "en": "BSc Computer Science",
+            "hu": "BSc Programtervező informatikus",
+            "de": "BSc Informatik"
+        },
+        "institution": {
+            "en": "University of Debrecen, Faculty of Informatics",
+            "hu": "Debreceni Egyetem, Informatikai Kar",
+            "de": "Universität Debrecen, Fakultät für Informatik"
+        },
+        "description": {
+            "en": "Final-year student. Thesis: a collaborative full-stack web application with real-time synchronization.",
+            "hu": "Végzős hallgató. Szakdolgozat: kollaboratív full-stack webalkalmazás valós idejű szinkronizációval.",
+            "de": "Letztes Studienjahr. Abschlussarbeit: eine kollaborative Full-Stack-Webanwendung mit Echtzeit-Synchronisation."
+        }
+    },
+    {
+        "start": 2023,
+        "end": 2024,
+        "degree": {
+            "en": "IT System Administrator",
+            "hu": "Informatikai rendszerüzemeltető",
+            "de": "IT-Systemadministrator"
+        },
+        "institution": {
+            "en": "DSZC Mechwart",
+            "hu": "DSZC Mechwart",
+            "de": "DSZC Mechwart"
+        },
+        "description": {
+            "en": "Windows/Linux server configuration, Cisco networking and system administration.",
+            "hu": "Windows/Linux szerverkonfiguráció, Cisco hálózatok és rendszeradminisztráció.",
+            "de": "Windows/Linux-Serverkonfiguration, Cisco-Netzwerke und Systemadministration."
+        }
+    },
+    {
+        "start": 2019,
+        "end": 2023,
+        "degree": {
+            "en": "High School Diploma",
+            "hu": "Érettségi",
+            "de": "Abitur"
+        },
+        "institution": {
+            "en": "DSZC Mechwart",
+            "hu": "DSZC Mechwart",
+            "de": "DSZC Mechwart"
+        },
+        "description": {
+            "en": "Vocational IT track covering how computers and networks work, and the basics of system administration.",
+            "hu": "Informatikai szakgimnáziumi képzés a számítógépek és hálózatok működéséről, valamint a rendszerüzemeltetés alapjairól.",
+            "de": "Berufsbildendes Gymnasium mit IT-Schwerpunkt: Funktionsweise von Computern und Netzwerken sowie Grundlagen der Systemadministration."
+        }
+    }
+]
