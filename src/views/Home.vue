@@ -1,268 +1,234 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
-import { Icon } from '@iconify/vue'
-// @ts-ignore
-import Typewriter from 'typewriter-effect/dist/core'
-import SkillCard from '../components/SkillCard.vue'
-import EducationItem from '../components/EducationItem.vue'
-import ContactForm from '../components/ContactForm.vue'
-import Title from '../components/Title.vue'
-import CategorySelector from '../components/CategorySelector.vue'
-import skillsData from '../data/skills.json'
-import certificationsData from '../data/certifications.json'
-import projectsData from '../data/projects.json';
-import contactData from '../data/contacts.json';
-import { useLocales } from '../composables/useLocales'
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { Icon } from '@iconify/vue';
+import SectionTitle from '../components/SectionTitle.vue';
+import PromptLine from '../components/PromptLine.vue';
+import CmdLink from '../components/CmdLink.vue';
+import TagList from '../components/TagList.vue';
+import ToggleChip from '../components/ToggleChip.vue';
+import { useLang } from '../composables/useLang';
+import skills from '../data/skills.json';
+import spokenLanguages from '../data/languages.json';
+import education from '../data/education.json';
+import certificates from '../data/certificates.json';
+import projects from '../data/projects.json';
+import contacts from '../data/contacts.json';
 
-const { t, currentLanguage } = useLocales();
+/** Ids from projects.json shown under "projects" on the home page, in this order. */
+const FEATURED_PROJECT_IDS = [1, 3, 7, 6];
 
-const skills = skillsData.items;
-const certifications = certificationsData.items;
-const certCategories = certificationsData.categories;
+const { t, tm, rt } = useI18n();
+const lang = useLang();
 
-const activeCertCategory = ref(certCategories.All);
-const typewriterInstance = ref<Typewriter | null>(null);
+const localizedList = (key: 'about.paragraphs' | 'academy.topics') =>
+    computed(() => (tm(key) as unknown[]).map((p) => rt(p as string)));
+const aboutParagraphs = localizedList('about.paragraphs');
+const academyTopics = localizedList('academy.topics');
 
-const updateTypewriter = () => {
-  if (typewriterInstance.value) {
-    typewriterInstance.value.stop();
-  }
+const sortedEducation = [...education].sort((a, b) => b.start - a.start);
 
-  const app = document.getElementById('role-span') as HTMLSpanElement
+const certCategory = ref('all');
+const visibleCertificates = computed(() =>
+    certificates.items
+        .filter((c) => certCategory.value === 'all' || c.category === certCategory.value)
+        .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.name.localeCompare(b.name)),
+);
 
-  typewriterInstance.value = new Typewriter(app, {
-    strings: t.value.hero.role,
-    autoStart: true,
-    loop: true,
-    delay: 75,
-  });
-}
-
-watch(currentLanguage, () => {
-  updateTypewriter();
-});
-
-onMounted(() => {
-  updateTypewriter();
-});
-
-const sortedEducation = computed(() => {
-  return t.value.education.items.sort((a, b) => {
-    if (a.startYear !== b.startYear) {
-      return b.startYear - a.startYear;
-    }
-    return (a.endYear || Infinity) - (b.endYear || Infinity);
-  });
-});
-
-const displayedCertifications = computed(() => {
-  if (activeCertCategory.value === certCategories.All) {
-    return [...certifications].sort((a, b) => b.date - a.date);
-  }
-
-  return certifications
-    .filter(cert => cert.category === activeCertCategory.value)
-    .sort((a, b) => b.date - a.date);
-});
+const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 </script>
 
 <template>
-  <div>
-    <!-- Hero Section -->
-    <section class="bg-linear-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 py-24 relative">
-      <div class="section-container">
-        <div class="flex flex-col md:flex-row items-center">
-          <div class="md:w-1/2 mb-8 md:mb-0">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-              {{ t.hero.greeting }} <span class="text-sky-500">{{ t.hero.name }}</span>
+    <div class="mx-auto max-w-page px-5">
+        <section class="pt-20 pb-4" aria-labelledby="hero-title">
+            <PromptLine path="~" command="whoami" />
+            <h1 id="hero-title" class="text-[clamp(2rem,7vw,3.5rem)] leading-tight font-bold tracking-tight">
+                {{ t('hero.name') }}
             </h1>
-            <p class="text-xl font-mono text-gray-700 dark:text-gray-300 mb-8">
-              &#47;&#47; <span id="role-span"></span>
+            <p class="mt-3 text-lg">
+                <span class="text-muted" aria-hidden="true">// </span>{{ t('hero.role')
+                }}<span
+                    class="ml-1 inline-block h-[1.1em] w-[0.6em] animate-blink bg-orange align-text-bottom motion-reduce:animate-none"
+                    aria-hidden="true"
+                ></span>
             </p>
-            <div class="flex flex-wrap gap-3">
-              <router-link to="/#about" class="btn btn-primary">{{ t.hero.learnMore }}</router-link>
-              <router-link to="/#contact" class="btn btn-outline">{{ t.hero.contactMe }}</router-link>
+            <p class="mt-6 max-w-[60ch] text-muted">{{ t('hero.tagline') }}</p>
+            <p class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+                <CmdLink to="/projects">{{ t('hero.projects') }}</CmdLink>
+                <CmdLink to="/#contact">{{ t('hero.contact') }}</CmdLink>
+            </p>
+        </section>
+
+        <section id="about" class="pt-18" aria-labelledby="about-title">
+            <SectionTitle id="about-title" :index="1" :title="t('about.title')" />
+            <div class="max-w-[68ch] space-y-4">
+                <p v-for="(paragraph, i) in aboutParagraphs" :key="i">{{ paragraph }}</p>
             </div>
-          </div>
-          <div class="md:w-1/2 flex justify-center">
-            <div class="relative">
-              <div
-                class="absolute -inset-2 w-84 h-84 rounded-full bg-linear-to-br from-sky-400 to-sky-600 blur-md opacity-70 animate-pulse">
-              </div>
-              <!-- Main frame -->
-              <div
-                class="w-80 h-80 rounded-full bg-linear-to-br from-sky-400 to-sky-600 p-1.5 shadow-xl relative z-10">
-                <div class="w-full h-full rounded-full bg-[url('/IMG_146.jpg')] bg-cover"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="bg-white dark:bg-gray-900 py-20 relative">
-      <div class="section-container">
-        <Title :title="t.about.title" />
-        <div class="max-w-3xl mx-auto text-center">
-          <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed"
-            v-html="t.about.content.replace(/\n/g, '<br>')"></p>
-          <a v-if="false" href="/cv.pdf" target="_blank" class="btn btn-primary inline-flex items-center">
-            <Icon icon="ph:file-pdf" class="mr-2 w-5 h-5" />
-            {{ t.about.cv }}
-          </a>
-        </div>
-      </div>
-    </section>
+        <section id="skills" class="pt-18" aria-labelledby="skills-title">
+            <SectionTitle id="skills-title" :index="2" :title="t('skills.title')" />
 
-    <!-- Education & Experience Section -->
-    <section id="education" class="bg-gray-50 dark:bg-gray-950 py-20 relative">
-      <div class="section-container">
-        <Title :title="t.education.title" />
-        <div class="max-w-3xl mx-auto">
-          <div class="space-y-8">
-            <EducationItem v-for="(edu, index) in sortedEducation" :key="index" :institution="edu.institution"
-              :degree="edu.degree" :period="`${edu.startYear} - ${edu.endYear || t.education.present}`"
-              :description="edu.description" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="bg-white dark:bg-gray-900 py-20 relative">
-      <div class="section-container">
-        <Title :title="t.skills.title" />
-
-        <div class="mb-12">
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            <SkillCard v-for="skill in skills" :key="skill.name" :name="skill.name" :icon="skill.icon" />
-          </div>
-        </div>
-
-        <!-- Certifications Section -->
-        <div class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-800">
-          <h3 class="text-center text-2xl font-bold text-gray-900 dark:text-white">{{ t.skills.certifications }}
-          </h3>
-          <p class="text-center text-gray-700 dark:text-gray-300 mb-8 max-w-2xl mx-auto">{{ t.skills.certInfo }}</p>
-
-          <!-- Certification Tabs -->
-          <CategorySelector :categories="t.skills.certCategories" v-model="activeCertCategory" />
-
-          <div class="max-w-6xl mx-auto mt-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              <div v-for="cert in displayedCertifications" :key="cert.name"
-                class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm border border-gray-100 dark:border-gray-700 flex items-start hover:shadow-md transition-shadow duration-200">
-                <Icon icon="ph:certificate" class="w-6 h-6 text-sky-500 mr-3 mt-1 shrink-0" />
-                <div>
-                  <a :href="`/certificates/${cert.file}`" target="_blank" rel="noopener noreferrer">
-                    <h4
-                      class="font-medium text-gray-900 dark:text-white duration-200 transition-colors hover:text-sky-200 hover:underline cursor-pointer">
-                      {{ cert.name }}</h4>
-                  </a>
-                  <p class="text-sm text-gray-600 dark:text-gray-400">{{ cert.organization }} | {{ cert.date }}</p>
+            <dl class="divide-y divide-dashed divide-line border-y border-line">
+                <div
+                    v-for="(items, group) in skills"
+                    :key="group"
+                    class="grid gap-x-6 gap-y-3 py-4 md:grid-cols-[16ch_1fr]"
+                >
+                    <dt class="text-sm text-muted md:pt-2">
+                        <span class="text-orange" aria-hidden="true">// </span>{{ t(`skills.groups.${group}`) }}
+                    </dt>
+                    <dd>
+                        <ul class="flex flex-wrap gap-2">
+                            <li
+                                v-for="skill in items"
+                                :key="skill.name"
+                                class="flex items-center gap-2.5 border border-line bg-paper-2 px-2.5 py-1.5 text-sm transition-[translate,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_var(--color-orange)] motion-reduce:transition-none"
+                            >
+                                <span class="size-5 shrink-0"><Icon :icon="skill.icon" class="size-full" /></span>
+                                {{ skill.name }}
+                            </li>
+                        </ul>
+                    </dd>
                 </div>
-              </div>
+            </dl>
+
+            <section class="mt-9" aria-labelledby="spoken-title">
+                <h3 id="spoken-title" class="mb-3 font-bold before:text-orange before:content-['##_']">
+                    {{ t('skills.spokenTitle') }}
+                </h3>
+                <dl class="grid grid-cols-[max-content_1fr] gap-x-[2ch] gap-y-1">
+                    <template v-for="spoken in spokenLanguages" :key="spoken.name.en">
+                        <dt class="text-muted after:content-[':']">{{ spoken.name[lang] }}</dt>
+                        <dd>{{ spoken.level[lang] }}</dd>
+                    </template>
+                </dl>
+            </section>
+        </section>
+
+        <section id="education" class="pt-18" aria-labelledby="education-title">
+            <SectionTitle id="education-title" :index="3" :title="t('education.title')" />
+            <ol class="border-l border-line">
+                <li
+                    v-for="item in sortedEducation"
+                    :key="item.start"
+                    class="relative pb-8 pl-7 before:absolute before:top-[0.55em] before:-left-[5px] before:size-[9px] before:bg-orange before:content-[''] last:pb-0"
+                >
+                    <article>
+                        <p class="text-sm text-orange">
+                            <time :datetime="String(item.start)">{{ item.start }}</time>
+                            <span class="text-muted"> &ndash; </span>
+                            <time v-if="item.end" :datetime="String(item.end)">{{ item.end }}</time>
+                            <template v-else>{{ t('education.present') }}</template>
+                        </p>
+                        <h3 class="mt-0.5 text-[1.05rem] font-bold">{{ item.degree[lang] }}</h3>
+                        <p class="text-muted">@ {{ item.institution[lang] }}</p>
+                        <p class="mt-2 max-w-[68ch]">{{ item.description[lang] }}</p>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <section id="academy" class="pt-18" aria-labelledby="academy-title">
+            <SectionTitle id="academy-title" :index="4" :title="t('academy.title')" />
+            <p class="max-w-[68ch]">{{ t('academy.intro', { semester: t('academy.semester') }) }}</p>
+
+            <article class="mt-6 border-l-2 border-orange pl-5">
+                <h3 class="text-[1.05rem] font-bold">
+                    {{ t('academy.role') }} <span class="font-normal text-muted">&middot;</span> {{ t('academy.course') }}
+                </h3>
+                <p class="text-muted">@ {{ t('academy.where') }}</p>
+
+                <h4 class="mt-4 mb-2 text-sm font-bold before:text-orange before:content-['##_']">
+                    {{ t('academy.semester') }}
+                </h4>
+                <ul class="max-w-[68ch] space-y-1.5">
+                    <li
+                        v-for="topic in academyTopics"
+                        :key="topic"
+                        class="relative pl-[2ch] before:absolute before:left-0 before:text-orange before:content-['-']"
+                    >
+                        {{ topic }}
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="certificates" class="pt-18" aria-labelledby="certificates-title">
+            <SectionTitle id="certificates-title" :index="5" :title="t('certificates.title')" />
+
+            <ul class="flex flex-wrap gap-2" :aria-label="t('certificates.filter')">
+                <li v-for="category in certificates.categories" :key="category">
+                    <ToggleChip :pressed="certCategory === category" @click="certCategory = category">
+                        {{ t(`certificates.categories.${category}`) }}
+                    </ToggleChip>
+                </li>
+            </ul>
+
+            <div class="mt-5 overflow-x-auto">
+                <table class="w-full border-collapse text-left">
+                    <caption class="sr-only">
+                        {{ t('certificates.caption') }}
+                    </caption>
+                    <thead>
+                        <tr class="border-b border-line text-muted">
+                            <th scope="col" class="py-2 pr-4 font-medium">{{ t('certificates.columns.year') }}</th>
+                            <th scope="col" class="py-2 pr-4 font-medium">{{ t('certificates.columns.name') }}</th>
+                            <th scope="col" class="py-2 font-medium">{{ t('certificates.columns.issuer') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-dashed divide-line">
+                        <tr v-for="cert in visibleCertificates" :key="cert.name" class="align-top">
+                            <td class="w-[6ch] py-2 pr-4 whitespace-nowrap text-orange">{{ cert.year ?? '----' }}</td>
+                            <td class="py-2 pr-4">
+                                <a
+                                    v-if="cert.file"
+                                    :href="`/certificates/${cert.file}`"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >{{ cert.name }}<span class="sr-only"> {{ t('certificates.opensPdf') }}</span></a
+                                >
+                                <template v-else>{{ cert.name }}</template>
+                            </td>
+                            <td class="py-2 whitespace-nowrap text-muted">{{ cert.issuer }}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="bg-gray-50 dark:bg-gray-950 py-20 relative">
-      <div class="section-container">
-        <Title :title="t.projects.title" />
-        <p class="text-center text-gray-700 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
-          {{ t.projects.description }}
-        </p>
+        <section id="projects" class="pt-18" aria-labelledby="projects-title">
+            <SectionTitle id="projects-title" :index="6" :title="t('projects.title')" />
+            <p class="text-muted">{{ t('projects.featured') }}</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <div
-            v-for="project in projectsData.filter(p => ['Matrixia', 'Vault of Algorithms', 'GoMovies', 'Type Master'].includes(p.title))"
-            :key="project.id"
-            class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow duration-200 relative">
-            
-            <div class="absolute inset-0 opacity-20 pointer-events-none overflow-hidden">
-              <div class="absolute right-6 bottom-6 text-6xl text-sky-800 dark:text-sky-500">
-                <Icon icon="mdi:matrix" v-if="project.title === 'Matrixia'" />
-                <Icon icon="ph:vault-duotone" v-if="project.title === 'Vault of Algorithms'" />
-                <Icon icon="bxs:movie-play" v-if="project.title === 'GoMovies'" />
-                <Icon icon="material-symbols-light:keyboard-rounded" v-if="project.title === 'Type Master'" />
-              </div>
-            </div>
+            <ul class="divide-y divide-dashed divide-line">
+                <li v-for="project in featured" :key="project.id">
+                    <article class="py-6">
+                        <h3 class="text-lg font-bold">
+                            <router-link :to="`/projects/${project.id}`">{{ project.title }}</router-link>
+                        </h3>
+                        <p class="mt-2 max-w-[68ch]">{{ project.description[lang] }}</p>
+                        <TagList :tags="project.tags" />
+                    </article>
+                </li>
+            </ul>
 
-            <div class="relative z-10">
-              <div class="flex items-center mb-4">
-                <div class="bg-sky-500/10 p-3 rounded-md mr-3 shrink-0">
-                  <Icon icon="ph:code" class="w-6 h-6 text-sky-500" />
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ project.title }}</h3>
-              </div>
+            <p class="mt-6">
+                <CmdLink to="/projects">{{ t('projects.viewAll') }}</CmdLink>
+            </p>
+        </section>
 
-              <p class="text-gray-600 dark:text-gray-400 mb-4">{{ project.description[currentLanguage] }}</p>
-
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span v-for="tech in project.tags" :key="tech"
-                  class="text-xs px-2 py-1 bg-sky-500/10 text-sky-700 dark:text-sky-300 rounded-md">
-                  {{ tech }}
-                </span>
-              </div>
-
-              <div class="mt-4">
-                <router-link :to="`/projects/${project.id}`"
-                  class="inline-flex items-center px-3 py-1.5 text-sm bg-sky-600 hover:bg-sky-700 text-white rounded-md transition-colors duration-200">
-                  {{ t.projects.viewProject }}
-                  <Icon icon="ph:arrow-right" class="ml-1 w-4 h-4" />
-                </router-link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-10">
-          <router-link to="/projects" class="btn btn-outline">
-            {{ t.projects.viewAll }}
-          </router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="bg-white dark:bg-gray-900 py-20 relative">
-      <div class="section-container">
-        <Title :title="t.contact.title" />
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <div>
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 h-full">
-              <h3 class="text-xl font-semibold mb-6 text-gray-900 dark:text-white">{{ t.contact.info }}</h3>
-
-              <div class="space-y-6">
-                <div v-for="(item, index) in contactData" :key="index" class="flex items-start">
-                  <div class="bg-sky-500/10 p-3 rounded-full mr-4 shrink-0">
-                    <Icon :icon="item.icon" class="w-5 h-5 text-sky-500" />
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <h4 class="font-medium text-gray-900 dark:text-white">{{ item.title }}</h4>
-                    <a :href="item.type === 'email' ? `mailto:${item.link}` : item.link"
-                      :target="item.external ? '_blank' : ''" :rel="item.external ? 'noopener noreferrer' : ''"
-                      class="text-gray-600 dark:text-gray-400 hover:text-sky-500 dark:hover:text-sky-500 break-all overflow-hidden text-ellipsis">
-                      {{ item.link }}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-              <ContactForm />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+        <section id="contact" class="pt-18" aria-labelledby="contact-title">
+            <SectionTitle id="contact-title" :index="7" :title="t('contact.title')" />
+            <p>{{ t('contact.intro') }}</p>
+            <dl class="mt-5 grid grid-cols-[10ch_1fr] gap-y-1.5">
+                <template v-for="contact in contacts" :key="contact.label">
+                    <dt class="text-muted">{{ contact.label }}</dt>
+                    <dd>
+                        <a :href="contact.href" target="_blank" rel="noopener noreferrer">{{ contact.display }}</a>
+                    </dd>
+                </template>
+            </dl>
+        </section>
+    </div>
 </template>
