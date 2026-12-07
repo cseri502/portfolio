@@ -1,132 +1,134 @@
 {
-    "title": "Dávid | Portfólió",
+    "meta": {
+        "title": "Cseresznyés Dávid — Szoftverfejlesztő"
+    },
+    "nav": {
+        "skip": "Ugrás a tartalomra",
+        "primary": "Fő navigáció",
+        "items": {
+            "about": "rólam",
+            "skills": "készségek",
+            "education": "tanulmányok",
+            "academy": "oktatás",
+            "certificates": "tanúsítványok",
+            "projects": "projektek",
+            "contact": "kapcsolat"
+        },
+        "language": "Nyelv",
+        "theme": "Színséma váltása",
+        "themeDark": "sötét",
+        "themeLight": "világos",
+        "menu": "menü",
+        "close": "bezár"
+    },
     "hero": {
-        "greeting": "Szia, a nevem",
-        "name": "Dávid",
-        "role": ["Szoftverfejlesztő", "Rendszerüzemeltető"],
-        "learnMore": "Tudj meg többet",
-        "contactMe": "Kapcsolat"
+        "name": "Cseresznyés Dávid",
+        "role": "Szoftverfejlesztő",
+        "tagline": "Full-stack és backend fejlesztés. Végzős programtervező informatikus hallgató a Debreceni Egyetemen.",
+        "projects": "ls ./projektek",
+        "contact": "cat kapcsolat.txt"
     },
     "about": {
-        "title": "Rólam",
-        "content": "Mindig is vonzott a technológia és az alkotás szabadsága, ezért a fejlesztés vált a fő területemmé. Legyen szó backend rendszerekről, adatbázisokról vagy teljes alkalmazásokról, mindig arra törekszem, hogy tiszta, hatékony és skálázható megoldásokat hozzak létre.\n\nJelenleg a Debreceni Egyetemen tanulok programtervező informatikus szakon, hogy tovább mélyítsem tudásomat a szoftverfejlesztés területén. Korábban a DSZC Mechwart intézményben szereztem informatikai rendszerüzemeltető képesítést, amely során a hálózatok és a szerverüzemeltetés világába is betekintést nyertem. Ez a háttér lehetővé teszi, hogy ne csak a kód szintjén gondolkodjak, hanem az infrastruktúra és a rendszerek hatékony működésére is odafigyeljek.\n\nA folyamatos fejlődés és az új kihívások motiválnak, ezért mindig keresem azokat a projekteket, ahol kreativitásra, precizitásra és mély technikai tudásra van szükség. Ha szeretnél velem dolgozni, vedd fel velem a kapcsolatot!",
-        "cv": "Önéletrajzom"
-    },
-    "education": {
-        "title": "Tanulmányok",
-        "items": [
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "Érettségi bizonyítvány",
-                "startYear": 2019,
-                "endYear": 2023,
-                "description": "Szakgimnáziumi képzés, amely során érettségi bizonyítványt szereztem. A képzés során a számítógépek és hálózatok működését, valamint a rendszerüzemeltetés alapjait tanultam meg."
-            },
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "Informatikai rendszerüzemeltető (54 481 06)",
-                "startYear": 2023,
-                "endYear": 2024,
-                "description": "Szakosodás Windows/Linux szerverkonfigurációra, Cisco hálózatok menedzselésére és rendszeradminisztrációra."
-            },
-            {
-                "institution": "Debreceni Egyetem, Informatikai Kar",
-                "degree": "BSc Programtervező Informatikus",
-                "startYear": 2024,
-                "endYear": null,
-                "description": "Jelenleg Programtervező Informatikus szakon tanulok."
-            }
-        ],
-        "present": "Napjainkig"
+        "title": "rólam",
+        "paragraphs": [
+            "Szoftverfejlesztő és végzős programtervező informatikus BSc hallgató vagyok, több mint 4 év gyakorlati tapasztalattal full-stack és backend fejlesztésben.",
+            "Munkám nagy része Node.js szolgáltatások fejlesztése TypeScriptben: HTTP API-k, szerveroldali üzleti logika és az ezeket összekötő integrációs rétegek. Otthonosan mozgok a Spring Bootban Java és Kotlin nyelven is, valamint a Gemini API-n keresztül integráltam LLM-képességeket.",
+            "Rendszerüzemeltetői hátteremnek köszönhetően a hálózatokra és az infrastruktúrára is gondolok, amin a kód fut. Erősen érdekel a mesterséges intelligencia és a felhőtechnológia — szabadidőmben nulláról írtam egy moduláris deep learning keretrendszert C#-ban."
+        ]
     },
     "skills": {
-        "title": "Ismeretek",
-        "certifications": "Tanúsítványok",
-        "certInfo": "Kattints a tanúsítvány nevére a megnyitáshoz.",
-        "certCategories": ["Összes", "Hálózatok", "Fejlesztés", "IT"]
-    },
-    "projects": {
-        "title": "Kiemelt Projektek",
-        "description": "Íme néhány a legutóbbi projektjeim közül. Látogasd meg a projektek oldalt a teljes portfólióm megtekintéséhez.",
-        "viewProject": "Projekt megtekintése",
-        "viewAll": "Összes projekt megtekintése",
-        "page": {
-            "title": "Projektek",
-            "subtitle": "Itt van néhány projekt, amin dolgoztam. Szűrheted őket típus, technológia szerint, vagy kattinthatsz egy projektre további részletekért.",
-            "noProjects": "Nem található projekt",
-            "noItemsFound": "Egyetlen projekt sem felel meg a kiválasztott szűrőnek. Próbálj meg másik technológiát választani.",
-            "all": "Összes",
-            "projectTypes": ["Fejlesztés", "3D Modellezés"],
-            "links": "Hivatkozások"
-        },
-        "card": "Részletek megtekintése",
-        "details": {
-            "backTo": {
-                "projects": "Vissza a projektekhez",
-                "models": "Vissza a modellekhez"
-            },
-            "projectOverview": "Projektáttekintés",
-            "features": "Funkciók",
-            "demo": "Bemutató"
-        },
-        "viewSource": "Forráskód megtekintése",
-        "viewDemo": "Demó megtekintése",
-        "modelDetails": {
-            "specifications": {
-                "title": "Specifikációk",
-                "dimensions": "Méretek",
-                "volume": "Térfogat"
-            },
-            "printSettings": {
-                "title": "Ajánlott nyomtatási beállítások",
-                "layerHeight": "Rétegmagasság",
-                "infill": "Kitöltés",
-                "printTime": "Becsült nyomtatási idő"
-            },
-            "download": "STL letöltése",
-            "controls": {
-                "title": "3D irányítások",
-                "rotate": "Bal egérgomb + húzás a forgatáshoz",
-                "move": "Jobb egérgomb + húzás a mozgatáshoz",
-                "zoom": "Görgetés a nagyításhoz/kicsinyítéshez"
-            },
-            "touchControls": {
-                "title": "Érintőképernyős irányítások",
-                "rotate": "Két ujjal húzva a forgatáshoz",
-                "move": "Két ujjal húzva mozgatás",
-                "zoom": "Összehúzás vagy széthúzás a nagyításhoz/kicsinyítéshez"
-            },
-            "viewIn3D": "Megtekintés 3D-ben",
-            "mobileNav": ["Információ", "3D Nézet"]
+        "title": "készségek",
+        "spokenTitle": "beszélt nyelvek",
+        "groups": {
+            "languages": "nyelvek",
+            "backend": "backend",
+            "dataLayer": "adatréteg",
+            "frontend": "frontend",
+            "testing": "tesztelés",
+            "desktop": "asztali",
+            "cloud": "felhő",
+            "tooling": "architektúra & eszközök"
         }
     },
+    "education": {
+        "title": "tanulmányok",
+        "present": "jelenleg"
+    },
+    "academy": {
+        "title": "oktatás",
+        "intro": "Szabadidőmben néha egyetemen is tanítok. A {semester}ben a Debreceni Egyetemen vagyok gyakorlatvezető a Webtechnológiák tárgyon, másodéves programtervező informatikus hallgatóknak.",
+        "role": "Gyakorlatvezető",
+        "course": "Webtechnológiák",
+        "where": "Debreceni Egyetem, Informatikai Kar",
+        "semester": "2026/27/1. félév",
+        "topics": [
+            "Strukturált jelölés és reszponzív stílusok XML, HTML és CSS segítségével — modern elrendezések és szemantikus webes gyakorlatok.",
+            "Kliensoldali programozás JavaScripttel: DOM események, űrlapkezelés és dinamikus validáció.",
+            "Gyakorlati laborfoglalkozások, beadandók értékelése és kódátnézés."
+        ]
+    },
+    "certificates": {
+        "title": "tanúsítványok",
+        "filter": "Tanúsítványok szűrése kategória szerint",
+        "categories": {
+            "all": "mind",
+            "networking": "hálózatok",
+            "development": "fejlesztés",
+            "it": "it",
+            "ai": "ai"
+        },
+        "columns": {
+            "year": "év",
+            "name": "név",
+            "issuer": "kiállító"
+        },
+        "caption": "Tanúsítványok. A névre kattintva megnyílik a PDF.",
+        "opensPdf": "(PDF megnyitása)"
+    },
+    "projects": {
+        "title": "projektek",
+        "featured": "Néhány dolog, amit készítettem.",
+        "viewAll": "ls ./projektek --all",
+        "details": "részletek",
+        "page": {
+            "title": "Projektek",
+            "subtitle": "Általam írt szoftverek és tervezett 3D modellek. Szűrj címke szerint, vagy nyiss meg egy bejegyzést a részletekért.",
+            "types": {
+                "software": "szoftver",
+                "models": "3d modellek"
+            },
+            "count": "nincs találat | 1 találat | {n} találat",
+            "empty": "Nincs a szűrésnek megfelelő bejegyzés.",
+            "tagLabel": "címke",
+            "allTags": "minden címke"
+        },
+        "back": "cd ..",
+        "overview": "áttekintés",
+        "features": "funkciók",
+        "source": "forráskód",
+        "demo": "élő demó",
+        "screenshot": "Képernyőkép: {title}"
+    },
+    "models": {
+        "view": "megtekintés 3d-ben",
+        "download": ".stl letöltése",
+        "viewer": "{title} 3D előnézete",
+        "loading": "modell betöltése…",
+        "error": "hiba: a modell nem tölthető be",
+        "specs": "adatok",
+        "dimensions": "méretek",
+        "layerHeight": "rétegvastagság",
+        "infill": "kitöltés",
+        "printTime": "nyomtatási idő",
+        "controlsPointer": "húzás: forgatás · jobb gombos húzás: mozgatás · görgetés: nagyítás",
+        "controlsTouch": "húzás: forgatás · két ujjas húzás: mozgatás · csípés: nagyítás"
+    },
     "contact": {
-        "title": "Kapcsolat",
-        "info": "Elérhetőségek",
-        "email": "Email",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "facebook": "Facebook"
+        "title": "kapcsolat",
+        "intro": "Van egy ötleted, vagy dolgoznál velem? Itt találsz meg:"
     },
-    "navItems": [
-        { "text": "Rólam", "link": "/#about" },
-        { "text": "Tanulmányok", "link": "/#education" },
-        { "text": "Ismeretek", "link": "/#skills" },
-        { "text": "Projektek", "link": "/projects" },
-        { "text": "Kapcsolat", "link": "/#contact" }
-    ],
     "footer": {
-        "text": "Készült sok 💖-tel, és némi ☕-val."
-    },
-    "contactForm": {
-        "title": "Üzenet küldése",
-        "name": "Név",
-        "email": "Email",
-        "message": "Üzenet",
-        "success": "Az üzeneted sikeresen elküldve!",
-        "sending": "Küldés...",
-        "send": "Üzenet küldése",
-        "privacyConsent": "Hozzájárulok az adataim kapcsolatfelvétel céljából történő kezeléséhez.",
-        "privacyError": "Kérlek, fogadd el az adatkezelést."
+        "text": "Készült sok 💖-tel, és némi ☕-val.",
+        "top": "vissza a tetejére"
     }
 }

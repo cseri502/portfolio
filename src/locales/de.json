@@ -1,132 +1,134 @@
 {
-    "title": "David | Portfolio",
+    "meta": {
+        "title": "Dávid Cseresznyés — Softwareentwickler"
+    },
+    "nav": {
+        "skip": "Zum Inhalt springen",
+        "primary": "Hauptnavigation",
+        "items": {
+            "about": "über mich",
+            "skills": "kenntnisse",
+            "education": "ausbildung",
+            "academy": "lehre",
+            "certificates": "zertifikate",
+            "projects": "projekte",
+            "contact": "kontakt"
+        },
+        "language": "Sprache",
+        "theme": "Farbschema wechseln",
+        "themeDark": "dunkel",
+        "themeLight": "hell",
+        "menu": "menü",
+        "close": "schließen"
+    },
     "hero": {
-        "greeting": "Hallo, ich bin",
-        "name": "David",
-        "role": ["Softwareentwickler", "Systemadministrator"],
-        "learnMore": "Mehr erfahren",
-        "contactMe": "Kontaktiere mich"
+        "name": "Dávid Cseresznyés",
+        "role": "Softwareentwickler",
+        "tagline": "Full-Stack- und Backend-Entwicklung. Informatikstudent (BSc) im letzten Studienjahr an der Universität Debrecen.",
+        "projects": "ls ./projekte",
+        "contact": "cat kontakt.txt"
     },
     "about": {
-        "title": "Über mich",
-        "content": "Ich war schon immer von Technologie und der Freiheit, etwas zu erschaffen, angezogen, weshalb die Entwicklung zu meinem Hauptschwerpunkt geworden ist. Egal, ob es sich um Backend-Systeme, Datenbanken oder vollständige Anwendungen handelt, ich bin immer bestrebt, saubere, effiziente und skalierbare Lösungen zu schaffen.\n\nIch studiere derzeit Informatik an der Universität Debrecen, um meine Kenntnisse in der Softwareentwicklung zu vertiefen. Zuvor habe ich am DSZC Mechwart eine Qualifikation in IT-Systemmanagement erworben, wo ich auch Einblicke in die Welt der Netzwerke und des Servermanagements erhielt. Dieser Hintergrund ermöglicht es mir, nicht nur auf der Code-Ebene zu denken, sondern mich auch auf den effizienten Betrieb der Infrastruktur und der Systeme zu konzentrieren.\n\nIch bin motiviert durch kontinuierliche Entwicklung und neue Herausforderungen, daher bin ich immer auf der Suche nach Projekten, bei denen Kreativität, Präzision und tiefes technisches Wissen gefragt sind. Wenn Sie mit mir zusammenarbeiten möchten, kontaktieren Sie mich!",
-        "cv": "Mein Lebenslauf"
-    },
-    "education": {
-        "title": "Ausbildung",
-        "items": [
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "Abitur",
-                "startYear": 2019,
-                "endYear": 2023,
-                "description": "Berufliches Gymnasium, in dem ich das Abitur erworben habe. Während der Ausbildung habe ich die Funktionsweise von Computern und Netzwerken sowie die Grundlagen der Systemadministration kennengelernt."
-            },
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "IT-Systemadministrator (54 481 06)",
-                "startYear": 2023,
-                "endYear": 2024,
-                "description": "Spezialisiert auf Windows/Linux-Serverkonfiguration, Cisco-Netzwerke und Systemadministration."
-            },
-            {
-                "institution": "Universität Debrecen, Fakultät für Informatik",
-                "degree": "BSc Informatik",
-                "startYear": 2024,
-                "endYear": null,
-                "description": "Derzeit studiere ich Informatik."
-            }
-        ],
-        "present": "Derzeit"
+        "title": "über mich",
+        "paragraphs": [
+            "Ich bin Softwareentwickler und Informatikstudent (BSc) im letzten Studienjahr, mit über 4 Jahren praktischer Erfahrung in der Full-Stack- und Backend-Entwicklung.",
+            "Meistens entwickle ich Node.js-Services in TypeScript: HTTP-APIs, serverseitige Anwendungslogik und die Integrationsschichten dazwischen. Außerdem arbeite ich mit Spring Boot in Java und Kotlin und habe LLM-Funktionen über die Gemini-API integriert.",
+            "Durch meinen Hintergrund in der IT-Systemadministration denke ich auch an die Netzwerke und die Infrastruktur, auf denen der Code läuft. Ich interessiere mich sehr für KI und Cloud-Technologien — in meiner Freizeit habe ich ein modulares Deep-Learning-Framework von Grund auf in C# gebaut."
+        ]
     },
     "skills": {
-        "title": "Kompetenzen",
-        "certifications": "Zertifikate",
-        "certInfo": "Klicken Sie auf den Namen des Zertifikats, um es zu öffnen.",
-        "certCategories": ["Alle", "Netzwerke", "Entwicklung", "IT"]
-    },
-    "projects": {
-        "title": "Ausgewählte Projekte",
-        "description": "Hier sind einige meiner neuesten Projekte. Besuchen Sie die Projektseite, um mein vollständiges Portfolio zu sehen.",
-        "viewProject": "Projekt ansehen",
-        "viewAll": "Alle Projekte ansehen",
-        "page": {
-            "title": "Projekte",
-            "subtitle": "Hier sind einige der Projekte, an denen ich gearbeitet habe. Sie können sie nach Typ, Technologie filtern oder auf ein Projekt klicken, um weitere Details zu sehen.",
-            "noProjects": "Keine Projekte gefunden",
-            "noItemsFound": "Keine Projekte entsprechen dem ausgewählten Filter. Versuchen Sie, eine andere Technologie auszuwählen.",
-            "all": "Alle",
-            "projectTypes": ["Entwicklung", "3D Modellierung"],
-            "links": "Verweise"
-        },
-        "card": "Details anzeigen",
-        "details": {
-            "backTo": {
-                "projects": "Zurück zu den Projekten",
-                "models": "Zurück zu den Modellen"
-            },
-            "projectOverview": "Projektübersicht",
-            "features": "Funktionen",
-            "demo": "Live-Demo"
-        },
-        "viewSource": "Quellcode ansehen",
-        "viewDemo": "Live-Demo ansehen",
-        "modelDetails": {
-            "specifications": {
-                "title": "Spezifikationen",
-                "dimensions": "Abmessungen",
-                "volume": "Volumen"
-            },
-            "printSettings": {
-                "title": "Empfohlene Druckeinstellungen",
-                "layerHeight": "Schichthöhe",
-                "infill": "Füllung",
-                "printTime": "Geschätzte Druckzeit"
-            },
-            "download": "STL herunterladen",
-            "controls": {
-                "title": "3D-Steuerungen",
-                "rotate": "Linksklick + ziehen zum Drehen",
-                "move": "Rechtsklick + ziehen zum Bewegen",
-                "zoom": "Scrollen zum Vergrößern/Verkleinern"
-            },
-            "touchControls": {
-                "title": "Touch-Steuerungen",
-                "rotate": "Tippen und ziehen zum Drehen",
-                "move": "Zwei Finger tippen und ziehen zum Bewegen",
-                "zoom": "Zwei Finger zusammenziehen/auseinanderziehen zum Zoomen"
-            },
-            "viewIn3D": "In 3D ansehen",
-            "mobileNav": ["Info", "3D Ansicht"]
+        "title": "kenntnisse",
+        "spokenTitle": "sprachen",
+        "groups": {
+            "languages": "sprachen",
+            "backend": "backend",
+            "dataLayer": "datenschicht",
+            "frontend": "frontend",
+            "testing": "testing",
+            "desktop": "desktop",
+            "cloud": "cloud",
+            "tooling": "architektur & tools"
         }
     },
+    "education": {
+        "title": "ausbildung",
+        "present": "heute"
+    },
+    "academy": {
+        "title": "lehre",
+        "intro": "In meiner Freizeit unterrichte ich gelegentlich an der Universität. Im {semester} leite ich die Übungen zu Webtechnologien an der Universität Debrecen für Informatikstudierende im zweiten Jahr.",
+        "role": "Übungsleiter",
+        "course": "Webtechnologien",
+        "where": "Universität Debrecen, Fakultät für Informatik",
+        "semester": "Wintersemester 2026/27",
+        "topics": [
+            "Strukturiertes Markup und responsives Styling mit XML, HTML und CSS — moderne Layouts und semantisches Web.",
+            "Clientseitiges Scripting mit JavaScript: DOM-Events, Formularverarbeitung und dynamische Validierung.",
+            "Praktische Laborübungen, Bewertung von Aufgaben und Code-Reviews."
+        ]
+    },
+    "certificates": {
+        "title": "zertifikate",
+        "filter": "Zertifikate nach Kategorie filtern",
+        "categories": {
+            "all": "alle",
+            "networking": "netzwerke",
+            "development": "entwicklung",
+            "it": "it",
+            "ai": "ki"
+        },
+        "columns": {
+            "year": "jahr",
+            "name": "name",
+            "issuer": "aussteller"
+        },
+        "caption": "Zertifikate. Name auswählen, um das PDF zu öffnen.",
+        "opensPdf": "(öffnet PDF)"
+    },
+    "projects": {
+        "title": "projekte",
+        "featured": "Einige Dinge, die ich gebaut habe.",
+        "viewAll": "ls ./projekte --all",
+        "details": "details",
+        "page": {
+            "title": "Projekte",
+            "subtitle": "Software, die ich geschrieben, und 3D-Modelle, die ich entworfen habe. Nach Tag filtern oder einen Eintrag für Details öffnen.",
+            "types": {
+                "software": "software",
+                "models": "3d-modelle"
+            },
+            "count": "keine Ergebnisse | 1 Ergebnis | {n} Ergebnisse",
+            "empty": "Keine Einträge entsprechen diesem Filter.",
+            "tagLabel": "tag",
+            "allTags": "alle tags"
+        },
+        "back": "cd ..",
+        "overview": "überblick",
+        "features": "funktionen",
+        "source": "quellcode",
+        "demo": "live-demo",
+        "screenshot": "Screenshot von {title}"
+    },
+    "models": {
+        "view": "in 3d ansehen",
+        "download": ".stl herunterladen",
+        "viewer": "3D-Vorschau von {title}",
+        "loading": "modell wird geladen…",
+        "error": "fehler: modell konnte nicht geladen werden",
+        "specs": "daten",
+        "dimensions": "maße",
+        "layerHeight": "schichthöhe",
+        "infill": "füllung",
+        "printTime": "druckzeit",
+        "controlsPointer": "ziehen: drehen · rechts ziehen: verschieben · scrollen: zoomen",
+        "controlsTouch": "ziehen: drehen · mit zwei Fingern ziehen: verschieben · kneifen: zoomen"
+    },
     "contact": {
-        "title": "Kontakt",
-        "info": "Kontaktinformationen",
-        "email": "E-Mail",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "facebook": "Facebook"
+        "title": "kontakt",
+        "intro": "Hast du ein Projekt im Kopf oder möchtest zusammenarbeiten? Hier findest du mich:"
     },
-    "navItems": [
-        { "text": "Über mich", "link": "/#about" },
-        { "text": "Ausbildung", "link": "/#education" },
-        { "text": "Kompetenzen", "link": "/#skills" },
-        { "text": "Projekte", "link": "/projects" },
-        { "text": "Kontakt", "link": "/#contact" }
-    ],
     "footer": {
-        "text": "Hergestellt mit viel 💖 und etwas ☕."
-    },
-    "contactForm": {
-        "title": "Nachricht senden",
-        "name": "Name",
-        "email": "E-Mail",
-        "message": "Nachricht",
-        "success": "Ihre Nachricht wurde erfolgreich gesendet!",
-        "sending": "Senden...",
-        "send": "Nachricht senden",
-        "privacyConsent": "Ich bin mit der Verarbeitung meiner Daten zum Zwecke der Kontaktaufnahme einverstanden.",
-        "privacyError": "Bitte akzeptieren Sie die Datenverarbeitung."
+        "text": "Hergestellt mit viel 💖 und etwas ☕.",
+        "top": "nach oben"
     }
 }

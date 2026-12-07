@@ -1,132 +1,134 @@
 {
-    "title": "David | Portfolio",
+    "meta": {
+        "title": "Dávid Cseresznyés — Software Developer"
+    },
+    "nav": {
+        "skip": "Skip to content",
+        "primary": "Primary",
+        "items": {
+            "about": "about",
+            "skills": "skills",
+            "education": "education",
+            "academy": "academy",
+            "certificates": "certificates",
+            "projects": "projects",
+            "contact": "contact"
+        },
+        "language": "Language",
+        "theme": "Toggle color theme",
+        "themeDark": "dark",
+        "themeLight": "light",
+        "menu": "menu",
+        "close": "close"
+    },
     "hero": {
-        "greeting": "Hi, I'm",
-        "name": "David",
-        "role": ["Software Developer", "System Administrator"],
-        "learnMore": "Learn More",
-        "contactMe": "Contact Me"
+        "name": "Dávid Cseresznyés",
+        "role": "Software Developer",
+        "tagline": "Full-stack & backend development. Final-year BSc Computer Science student at the University of Debrecen.",
+        "projects": "ls ./projects",
+        "contact": "cat contact.txt"
     },
     "about": {
-        "title": "About Me",
-        "content": "I have always been attracted to technology and the freedom to create, so development has become my main focus. Whether it's backend systems, databases or full applications, I always strive to create clean, efficient and scalable solutions.\n\nI am currently studying Computer Science at University of Debrecen to further my knowledge in software development. Previously, I obtained a qualification in IT systems management at DSZC Mechwart, where I also gained insight into the world of networking and server management. This background allows me to think not only at the code level, but also to focus on the efficient operation of the infrastructure and systems.\n\nI am motivated by continuous development and new challenges, so I am always looking for projects where creativity, precision and deep technical knowledge are required. If you'd like to collaborate, feel free to contact me!",
-        "cv": "Check my CV"
-    },
-    "education": {
-        "title": "Education",
-        "items": [
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "High School Diploma",
-                "startYear": 2019,
-                "endYear": 2023,
-                "description": "Vocational high school training where I obtained a high school diploma. During the training, I learned about the operation of computers and networks, as well as the basics of system administration."
-            },
-            {
-                "institution": "DSZC Mechwart",
-                "degree": "IT System Administrator (54 481 06)",
-                "startYear": 2023,
-                "endYear": 2024,
-                "description": "Specialized in Windows/Linux server configuration, Cisco networking and system administration."
-            },
-            {
-                "institution": "University of Debrecen, Faculty of Informatics",
-                "degree": "BSc Computer Science",
-                "startYear": 2024,
-                "endYear": null,
-                "description": "Currently pursuing a degree in Computer Science."
-            }
-        ],
-        "present": "Present"
+        "title": "about",
+        "paragraphs": [
+            "I'm a software developer and final-year BSc Computer Science student with 4+ years of hands-on experience in full-stack and backend development.",
+            "Most of my work is building Node.js services in TypeScript: HTTP APIs, server-side application logic and the integration layers between them. I'm also comfortable with Spring Boot in both Java and Kotlin, and I've integrated LLM capabilities via the Gemini API.",
+            "My background in IT system administration means I also think about the networks and infrastructure the code runs on. I have a strong interest in AI and cloud technologies — in my spare time I built a modular deep learning framework from scratch in C#."
+        ]
     },
     "skills": {
-        "title": "Skills",
-        "certifications": "Certificates",
-        "certInfo": "Click on the certificate name to open it.",
-        "certCategories": ["All", "Networking", "Development", "IT"]
-    },
-    "projects": {
-        "title": "Featured Projects",
-        "description": "Here are some of my recent projects. Visit the projects page to see my complete portfolio.",
-        "viewProject": "View Project",
-        "viewAll": "View All Projects",
-        "page": {
-            "title": "Projects",
-            "subtitle": "Here are some of the projects I've worked on. You can filter them by type, technology or click on a project to see more details.",
-            "noProjects": "No projects found",
-            "noItemsFound": "No projects match the selected filter. Try selecting a different technology.",
-            "all": "All",
-            "projectTypes": ["Development", "3D Modeling"],
-            "links": "Links"
-        },
-        "card": "View Details",
-        "details": {
-            "backTo": {
-                "projects": "Back to Projects",
-                "models": "Back to Models"
-            },
-            "projectOverview": "Project Overview",
-            "features": "Features",
-            "demo": "Live Demo"
-        },
-        "viewSource": "View Source Code",
-        "viewDemo": "View Live Demo",
-        "modelDetails": {
-            "specifications": {
-                "title": "Specifications",
-                "dimensions": "Dimensions",
-                "volume": "Volume"
-            },
-            "printSettings": {
-                "title": "Recommended Print Settings",
-                "layerHeight": "Layer Height",
-                "infill": "Infill",
-                "printTime": "Estimated Print Time"
-            },
-            "download": "Download STL",
-            "controls": {
-                "title": "3D Controls",
-                "rotate": "Left click + drag to rotate",
-                "move": "Right click + drag to move",
-                "zoom": "Scroll to zoom in/out"
-            },
-            "touchControls": {
-                "title": "3D Touch Controls",
-                "rotate": "Touch and drag to rotate",
-                "move": "Two-finger drag to move",
-                "zoom": "Pinch to zoom in/out"
-            },
-            "viewIn3D": "View in 3D",
-            "mobileNav": ["Info", "3D View"]
+        "title": "skills",
+        "spokenTitle": "spoken languages",
+        "groups": {
+            "languages": "languages",
+            "backend": "backend",
+            "dataLayer": "data layer",
+            "frontend": "frontend",
+            "testing": "testing",
+            "desktop": "desktop",
+            "cloud": "cloud",
+            "tooling": "architecture & tools"
         }
     },
+    "education": {
+        "title": "education",
+        "present": "present"
+    },
+    "academy": {
+        "title": "academy",
+        "intro": "In my free time I sometimes teach at university. In the {semester} I'm a lab instructor for Web Technologies at the University of Debrecen, working with second-year Computer Science students.",
+        "role": "Lab Instructor",
+        "course": "Web Technologies",
+        "where": "University of Debrecen, Faculty of Informatics",
+        "semester": "2026/27 fall semester",
+        "topics": [
+            "Structural markup and responsive styling with XML, HTML and CSS — modern layouts and semantic web practices.",
+            "Client-side scripting with JavaScript: DOM events, form handling and dynamic validation.",
+            "Hands-on lab sessions, grading practical assignments and giving code reviews."
+        ]
+    },
+    "certificates": {
+        "title": "certificates",
+        "filter": "Filter certificates by category",
+        "categories": {
+            "all": "all",
+            "networking": "networking",
+            "development": "development",
+            "it": "it",
+            "ai": "ai"
+        },
+        "columns": {
+            "year": "year",
+            "name": "name",
+            "issuer": "issuer"
+        },
+        "caption": "Certificates. Select a name to open the PDF.",
+        "opensPdf": "(opens PDF)"
+    },
+    "projects": {
+        "title": "projects",
+        "featured": "A few things I've built.",
+        "viewAll": "ls ./projects --all",
+        "details": "details",
+        "page": {
+            "title": "Projects",
+            "subtitle": "Software I've written and 3D models I've designed. Filter by tag, or open an entry for details.",
+            "types": {
+                "software": "software",
+                "models": "3d models"
+            },
+            "count": "no results | 1 result | {n} results",
+            "empty": "No entries match this filter.",
+            "tagLabel": "tag",
+            "allTags": "all tags"
+        },
+        "back": "cd ..",
+        "overview": "overview",
+        "features": "features",
+        "source": "source",
+        "demo": "live demo",
+        "screenshot": "Screenshot of {title}"
+    },
+    "models": {
+        "view": "view in 3d",
+        "download": "download .stl",
+        "viewer": "3D preview of {title}",
+        "loading": "loading model…",
+        "error": "error: could not load the model",
+        "specs": "specs",
+        "dimensions": "dimensions",
+        "layerHeight": "layer height",
+        "infill": "infill",
+        "printTime": "print time",
+        "controlsPointer": "drag to rotate · right-drag to pan · scroll to zoom",
+        "controlsTouch": "drag to rotate · two-finger drag to pan · pinch to zoom"
+    },
     "contact": {
-        "title": "Get In Touch",
-        "info": "Contact Information",
-        "email": "Email",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "facebook": "Facebook"
+        "title": "contact",
+        "intro": "Have a project in mind or want to work together? You can find me here:"
     },
-    "navItems": [
-        { "text": "About", "link": "/#about" },
-        { "text": "Education", "link": "/#education" },
-        { "text": "Skills", "link": "/#skills" },
-        { "text": "Projects", "link": "/projects" },
-        { "text": "Contact", "link": "/#contact" }
-    ],
     "footer": {
-        "text": "Made with lots of 💖 and some ☕."
-    },
-    "contactForm": {
-        "title": "Send a Message",
-        "name": "Name",
-        "email": "Email",
-        "message": "Message",
-        "success": "Your message has been sent successfully!",
-        "sending": "Sending...",
-        "send": "Send Message",
-        "privacyConsent": "I consent to the processing of my data for the purpose of contacting you.",
-        "privacyError": "Please accept the data processing."
+        "text": "Made with lots of 💖 and some ☕.",
+        "top": "back to top"
     }
 }
