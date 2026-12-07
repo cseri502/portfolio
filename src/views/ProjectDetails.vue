@@ -1,117 +1,62 @@
 <script setup lang="ts">
-import { onMounted, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { Icon } from '@iconify/vue'
-import { useLocales } from '../composables/useLocales'
-import { useProjects } from '../composables/useProjects'
-import Tag from '../components/Tag.vue'
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { useLang } from '../composables/useLang';
+import CmdLink from '../components/CmdLink.vue';
+import TagList from '../components/TagList.vue';
 import projects from '../data/projects.json';
 
-const { t, currentLanguage } = useLocales();
-const { setActiveTab } = useProjects()
-const route = useRoute()
-const router = useRouter()
+const { t } = useI18n();
+const lang = useLang();
+const route = useRoute();
 
-const project = computed(() => {
-  const id = parseInt(route.params.id as string)
-  return projects.find(p => p.id === id)
-})
-
-const goBackToProjects = () => {
-  setActiveTab('projects')
-  router.push('/projects?tab=projects')
-}
-
-onMounted(() => {
-  if (!project.value) {
-    goBackToProjects()
-  }
-})
+const project = computed(() => projects.find((p) => p.id === Number(route.params.id)));
 </script>
 
 <template>
-  <div v-if="project" class="bg-gray-50 dark:bg-gray-950 min-h-screen pt-16">
-    <!-- Header -->
-    <div
-      class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200/30 dark:border-gray-700/30 sticky top-0 z-20">
-      <div class="container mx-auto px-4 py-3 sm:py-4">
-        <div class="flex items-center justify-between">
-          <button @click="goBackToProjects"
-            class="inline-flex items-center text-sky-500 hover:text-sky-600 transition-colors">
-            <Icon icon="ph:arrow-left" class="mr-1 sm:mr-2 w-4 h-4 sm:w-5 sm:h-5" />
-            <span class="text-sm sm:text-base">{{ t.projects.details.backTo.projects }}</span>
-          </button>
-          
-          <div class="w-12"></div> <!-- Spacer for balance -->
-        </div>
-      </div>
-    </div>
+    <article v-if="project" class="mx-auto max-w-page px-5">
+        <header class="pt-12">
+            <CmdLink to="/projects">{{ t('projects.back') }}</CmdLink>
+            <h1 class="mt-6 text-[clamp(1.6rem,5vw,2.25rem)] font-bold">{{ project.title }}</h1>
+            <TagList :tags="project.tags" />
+        </header>
 
-    <!-- Content -->
-    <div class="container mx-auto px-4 py-6 sm:py-8">
-      <div class="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-lg">
-        <!-- Project header -->
-        <div class="p-6 border-b border-gray-200/30 dark:border-gray-700/30">
-          <h1 class="pb-6 text-lg sm:text-xl font-bold text-center text-gray-900 dark:text-white mx-4 truncate">
-            {{ project.title }}
-          </h1>
-          <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Tag v-for="tag in project.tags" :text="tag" :isSmall="false" />
-          </div>
-        </div>
+        <figure v-if="project.image" class="mt-8 border border-line bg-paper-2">
+            <img
+                :src="project.image"
+                :alt="t('projects.screenshot', { title: project.title })"
+                class="w-full"
+                loading="lazy"
+                decoding="async"
+            />
+        </figure>
 
-        <!-- Project image -->
-        <div v-if="project.image" class="w-full h-80 sm:h-96 bg-gray-200/50 dark:bg-gray-700/50">
-          <img :src="project.image" :alt="project.title" class="w-full h-full object-cover" />
-        </div>
-        <div v-else
-          class="w-full h-80 sm:h-96 bg-linear-to-r from-sky-500 to-indigo-500 flex items-center justify-center">
-          <Icon icon="ph:code" class="w-20 h-20 text-white opacity-80" />
-        </div>
+        <section class="mt-10" aria-labelledby="overview-title">
+            <h2 id="overview-title" class="mb-3.5 font-bold before:text-orange before:content-['##_']">{{ t('projects.overview') }}</h2>
+            <p class="max-w-[68ch]">{{ project.description[lang] }}</p>
+        </section>
 
-        <!-- Project content -->
-        <div class="p-6">
-          <div class="mb-8">
-            <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white flex items-center">
-              <Icon icon="ph:info" class="mr-2 w-5 h-5 text-sky-500" />
-              {{ t.projects.details.projectOverview }}
-            </h2>
-            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed">{{ project.description[currentLanguage] }}</p>
-            </div>
-          </div>
-
-          <div class="mb-8">
-            <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white flex items-center">
-              <Icon icon="ph:list" class="mr-2 w-5 h-5 text-sky-500" />
-              {{ t.projects.details.features }}
-            </h2>
-            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
-              <ul class="space-y-3">
-                <li v-for="(feature, index) in project.features[currentLanguage]" :key="index" 
-                  class="flex items-start text-gray-700 dark:text-gray-300">
-                  <Icon icon="ph:check-circle" class="w-5 h-5 text-green-500 mr-3 mt-0.5 shrink-0" />
-                  <span>{{ feature }}</span>
+        <section class="mt-10" aria-labelledby="features-title">
+            <h2 id="features-title" class="mb-3.5 font-bold before:text-orange before:content-['##_']">{{ t('projects.features') }}</h2>
+            <ul class="space-y-1.5">
+                <li
+                    v-for="feature in project.features[lang]"
+                    :key="feature"
+                    class="relative pl-[2ch] before:absolute before:left-0 before:text-orange before:content-['-']"
+                >
+                    {{ feature }}
                 </li>
-              </ul>
-            </div>
-          </div>
+            </ul>
+        </section>
 
-          <!-- Actions -->
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer"
-              class="flex-1 bg-linear-to-r from-blue-500 to-sky-500 text-white px-6 py-3 rounded-lg hover:from-blue-600 hover:to-sky-600 transition-all duration-300 text-center font-medium inline-flex items-center justify-center">
-              <Icon icon="ph:globe" class="mr-2 w-5 h-5" />
-              {{ t.projects.viewDemo }}
+        <p class="mt-8 flex flex-wrap gap-4 border-y border-dashed border-line py-3">
+            <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer" class="inline-block border border-ink px-4 py-1.5 font-medium text-ink no-underline hover:bg-ink hover:text-paper">
+                {{ t('projects.source') }} &nearr;
             </a>
-            <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer"
-              class="flex-1 bg-gray-800 dark:bg-gray-700 text-white px-6 py-3 rounded-lg hover:bg-gray-900 dark:hover:bg-gray-600 transition-all duration-300 text-center font-medium inline-flex items-center justify-center">
-              <Icon icon="ph:github-logo" class="mr-2 w-5 h-5" />
-              {{ t.projects.viewSource }}
+            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer" class="inline-block border border-ink bg-ink px-4 py-1.5 font-medium text-paper no-underline hover:border-orange hover:bg-orange hover:text-black">
+                {{ t('projects.demo') }} &nearr;
             </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+        </p>
+    </article>
 </template>

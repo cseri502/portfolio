@@ -1,134 +1,91 @@
-<template>
-    <div ref="container" class="stl-container" ></div>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue';
-import { useDark } from '@vueuse/core';
+import { onMounted, onUnmounted, useTemplateRef, watch } from 'vue';
 import * as THREE from 'three';
-import { OrbitControls } from 'three-stdlib';
-import { STLLoader } from 'three-stdlib';
+import { OrbitControls, STLLoader } from 'three-stdlib';
+import { isDark } from '../theme';
 
-const props = defineProps<{ src: string }>();
+/**
+ * three.js viewer for an .stl file with orbit controls. `label` becomes the canvas's
+ * accessible name. Emits `loaded` / `error` so the parent can show a status overlay.
+ */
+const props = defineProps<{ src: string; label: string }>();
+const emit = defineEmits<{ loaded: []; error: [] }>();
 
-const isDark = useDark({
-    selector: 'html',
-    attribute: 'data-theme',
-    valueDark: 'dark',
-    valueLight: 'light',
-});
+// Mirrors --paper-2 and the --orange / --mustard tokens in style.css
+const PALETTE = {
+    light: { background: 0xe8e2d2, model: 0xd4572a },
+    dark: { background: 0x1f2428, model: 0xf2b84b },
+};
 
-const container = ref<HTMLDivElement | null>(null);
+const container = useTemplateRef<HTMLDivElement>('container');
 
 let renderer: THREE.WebGLRenderer;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
 let controls: OrbitControls;
-let animationId: number;
-let mesh: THREE.Mesh | null = null;
+let animationId = 0;
+let mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> | null = null;
+let resizeObserver: ResizeObserver | null = null;
 
-onMounted(() => {
-    if (!container.value) return;
-    initScene();
-    loadModel(props.src);
-    animate();
-    window.addEventListener('resize', onResize);
-    resizeObserver.observe(container.value);
-});
+function colors() {
+    return isDark.value ? PALETTE.dark : PALETTE.light;
+}
 
-onUnmounted(() => {
-    cancelAnimationFrame(animationId);
-    window.removeEventListener('resize', onResize);
-    resizeObserver.disconnect();
-    controls?.dispose();
-    renderer?.dispose();
-    mesh?.geometry.dispose();
-    (mesh?.material as THREE.Material)?.dispose();
-});
-
-watch(
-    () => props.src,
-    (newSrc) => {
-        loadModel(newSrc);
-    }
-);
-
-watch(isDark, (newIsDark) => {
-    updateTheme(newIsDark);
-}, { immediate: true });
-
-function initScene() {
+function initScene(el: HTMLDivElement) {
     scene = new THREE.Scene();
+    scene.background = new THREE.Color(colors().background);
 
-    camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+    camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2000);
     camera.position.set(80, 80, 80);
 
     renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(window.devicePixelRatio);
-
-    if (container.value) {
-        container.value.appendChild(renderer.domElement);
-    }
+    renderer.domElement.setAttribute('role', 'img');
+    renderer.domElement.setAttribute('aria-label', props.label);
+    el.appendChild(renderer.domElement);
 
     controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-    directionalLight.position.set(5, 5, 5);
+    const directional = new THREE.DirectionalLight(0xffffff, 1.1);
+    directional.position.set(5, 8, 5);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6), directional);
 
-    scene.add(ambientLight);
-    scene.add(directionalLight);
-
-    updateTheme(isDark.value);
-    onResize();
+    resize();
 }
 
-function updateTheme(darkMode: boolean) {
+function applyTheme() {
     if (!scene) return;
-
-    if (darkMode) {
-        scene.background = new THREE.Color('#0b1224');
-        if (mesh) {
-            (mesh.material as THREE.MeshStandardMaterial).color.setHex(0xffffff);
-        }
-    } else {
-        scene.background = new THREE.Color('#f8fafc');
-        if (mesh) {
-            (mesh.material as THREE.MeshStandardMaterial).color.setHex(0x404040);
-        }
-    }
+    const c = colors();
+    (scene.background as THREE.Color).setHex(c.background);
+    mesh?.material.color.setHex(c.model);
 }
 
-// STL loader
+function disposeMesh() {
+    if (!mesh) return;
+    scene.remove(mesh);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+    mesh = null;
+}
+
 function loadModel(src: string) {
-    const loader = new STLLoader();
-    loader.load(
+    new STLLoader().load(
         src,
-        (geometry: THREE.BufferGeometry) => {
-            if (mesh) {
-                scene.remove(mesh);
-                mesh.geometry.dispose();
-                (mesh.material as THREE.Material).dispose();
-            }
-
-            const modelColor = isDark.value ? 0xffffff : 0x909090;
-
-            const material = new THREE.MeshStandardMaterial({
-                color: modelColor,
-                metalness: 0.1,
-                roughness: 0.7,
-            });
-
+        (geometry) => {
+            disposeMesh();
+            geometry.center();
+            const material = new THREE.MeshStandardMaterial({ color: colors().model, metalness: 0.05, roughness: 0.75 });
             mesh = new THREE.Mesh(geometry, material);
-            mesh.geometry.center();
             scene.add(mesh);
+            emit('loaded');
         },
         undefined,
-        (error: unknown) => {
+        (error) => {
             console.error('Failed to load STL:', error);
-        }
+            emit('error');
+        },
     );
 }
 
@@ -138,27 +95,35 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-function onResize() {
-    if (!container.value) return;
-
-    const width = container.value.clientWidth;
-    const height = container.value.clientHeight;
-
-    camera.aspect = width / height;
+function resize() {
+    const el = container.value;
+    if (!el || !renderer) return;
+    camera.aspect = el.clientWidth / el.clientHeight;
     camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
+    renderer.setSize(el.clientWidth, el.clientHeight);
 }
 
-const resizeObserver = new ResizeObserver(onResize);
+onMounted(() => {
+    if (!container.value) return;
+    initScene(container.value);
+    loadModel(props.src);
+    animate();
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container.value);
+});
+
+onUnmounted(() => {
+    cancelAnimationFrame(animationId);
+    resizeObserver?.disconnect();
+    disposeMesh();
+    controls?.dispose();
+    renderer?.dispose();
+});
+
+watch(() => props.src, loadModel);
+watch(isDark, applyTheme);
 </script>
 
-<style scoped>
-.stl-container {
-    width: 100%;
-    height: 100%;
-    display: block;
-    position: relative;
-    overflow: hidden;
-}
-</style>
+<template>
+    <div ref="container" class="relative size-full overflow-hidden [&_canvas]:block"></div>
+</template>

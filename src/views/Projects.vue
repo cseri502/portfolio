@@ -1,168 +1,135 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { Icon } from '@iconify/vue'
-import { useLocales } from '../composables/useLocales'
-import { useProjects } from '../composables/useProjects'
-import ProjectCard from '../components/ProjectCard.vue'
-import ModelCard from '../components/ModelCard.vue'
-import Title from '../components/Title.vue'
-import projects from '../data/projects.json'
-import models from '../data/models.json'
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { useLang } from '../composables/useLang';
+import PromptLine from '../components/PromptLine.vue';
+import CmdLink from '../components/CmdLink.vue';
+import TagList from '../components/TagList.vue';
+import ToggleChip from '../components/ToggleChip.vue';
+import projects from '../data/projects.json';
+import models from '../data/models.json';
 
-const { t, currentLanguage } = useLocales()
-const { activeTab, setActiveTab, initializeTabFromUrl } = useProjects()
-const filterTag = ref('')
+type Tab = 'software' | 'models';
 
-const route = useRoute()
-onMounted(() => {
-  initializeTabFromUrl()
-})
+const { t } = useI18n();
+const lang = useLang();
+const route = useRoute();
+const router = useRouter();
 
-watch(() => route.query.tab, (newTab) => {
-  if (newTab && (newTab === 'projects' || newTab === 'models')) {
-    activeTab.value = newTab as string
-  }
-}, { immediate: true })
+// The active tab lives in the URL (?tab=models) so detail pages can link back to it.
+const tab = computed<Tab>(() => (route.query.tab === 'models' ? 'models' : 'software'));
+const tag = ref('');
 
-const filteredProjects = computed(() => {
-  if (!filterTag.value) {
-    return projects
-  }
-  return projects.filter(project =>
-    project.tags.some(tag => tag.toLowerCase().includes(filterTag.value.toLowerCase()))
-  )
-})
+watch(tab, () => (tag.value = ''));
 
-const filteredModels = computed(() => {
-  if (!filterTag.value) {
-    return models
-  }
-  return models.filter(model =>
-    model.tags.some(tag => tag.toLowerCase().includes(filterTag.value.toLowerCase()))
-  )
-})
+function setTab(next: Tab) {
+    router.replace({ query: next === 'models' ? { tab: 'models' } : {} });
+}
 
-const allProjectTags = computed(() => {
-  const tags = new Set<string>()
-  projects.forEach(project => {
-    project.tags.forEach(tag => tags.add(tag))
-  })
-  return Array.from(tags).sort()
-})
+function toggleTag(name: string) {
+    tag.value = tag.value === name ? '' : name;
+}
 
-const allModelTags = computed(() => {
-  const tags = new Set<string>()
-  models.forEach(model => {
-    model.tags.forEach(tag => tags.add(tag))
-  })
-  return Array.from(tags).sort()
-})
+/** Tags of the active tab with their usage count, most used first (feeds the tag <select>). */
+const tagOptions = computed(() => {
+    const counts = new Map<string, number>();
+    const items = tab.value === 'software' ? projects : models;
+    for (const name of items.map((item) => item.tags).flat()) counts.set(name, (counts.get(name) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+});
 
-const currentTags = computed(() => {
-  return activeTab.value === 'projects' ? allProjectTags.value : allModelTags.value
-})
-
-const currentItems = computed(() => {
-  return activeTab.value === 'projects' ? filteredProjects.value : filteredModels.value
-})
-
-function switchTab(tab: string) {
-  setActiveTab(tab)
-  filterTag.value = ''
-}</script>
+const visibleProjects = computed(() => projects.filter((p) => !tag.value || p.tags.includes(tag.value)));
+const visibleModels = computed(() => models.filter((m) => !tag.value || m.tags.includes(tag.value)));
+const count = computed(() =>
+    tab.value === 'software' ? visibleProjects.value.length : visibleModels.value.length,
+);
+</script>
 
 <template>
-  <div class="bg-linear-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 backdrop-blur-sm min-h-screen py-16 relative">
-    <div class="section-container">
-      <Title :title="t.projects.page.title" />
-      <p class="text-center text-gray-700 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
-        {{ t.projects.page.subtitle }}
-      </p>
+    <div class="mx-auto max-w-page px-5">
+        <header class="pt-12">
+            <PromptLine path="~/projects" command="ls" />
+            <h1 class="mt-6 text-[clamp(1.6rem,5vw,2.25rem)] font-bold">{{ t('projects.page.title') }}</h1>
+            <p class="mt-3 max-w-[68ch] text-muted">{{ t('projects.page.subtitle') }}</p>
+        </header>
 
-      <!-- Tab Navigation -->
-      <div class="flex justify-center mb-8">
-        <div class="w-1/2 flex flex-col md:flex-row bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-lg p-1 border border-gray-200/30 dark:border-gray-700/30">
-          <button @click="switchTab('projects')" 
-            class="w-full px-6 py-2 rounded-md transition-all duration-150 flex items-center justify-center cursor-pointer"
-            :class="activeTab === 'projects' ? 'bg-sky-500 text-white shadow-lg' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
-            <Icon icon="ph:code" class="mr-2 w-5 h-5" />
-            {{ t.projects.page.projectTypes[0] }}
-            <span class="ml-2 text-sm opacity-75">({{ projects.length }})</span>
-          </button>
-          <button @click="switchTab('models')" 
-            class="w-full px-6 py-2 rounded-md transition-all duration-150 flex items-center justify-center cursor-pointer"
-            :class="activeTab === 'models' ? 'bg-sky-500 text-white shadow-lg' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
-            <Icon icon="ph:cube" class="mr-2 w-5 h-5" />
-            {{ t.projects.page.projectTypes[1] }}
-            <span class="ml-2 text-sm opacity-75">({{ models.length }})</span>
-          </button>
+        <div
+            class="mt-8 flex flex-col gap-x-6 gap-y-3 border-y border-dashed border-line py-3 md:flex-row md:items-center md:justify-between"
+        >
+            <ul class="flex flex-wrap gap-2" :aria-label="t('projects.page.title')">
+                <li>
+                    <ToggleChip :pressed="tab === 'software'" @click="setTab('software')">{{ t('projects.page.types.software') }} ({{ projects.length }})</ToggleChip>
+                </li>
+                <li>
+                    <ToggleChip :pressed="tab === 'models'" @click="setTab('models')">{{ t('projects.page.types.models') }} ({{ models.length }})</ToggleChip>
+                </li>
+            </ul>
+
+            <p class="flex items-center gap-3">
+                <label for="tag-filter" class="text-muted after:content-[':']">{{ t('projects.page.tagLabel') }}</label>
+                <span
+                    class="relative flex-1 after:pointer-events-none after:absolute after:top-1/2 after:right-2.5 after:-translate-y-1/2 after:text-orange after:content-['▾'] md:flex-none"
+                >
+                    <select
+                        id="tag-filter"
+                        v-model="tag"
+                        class="w-full min-w-[14ch] cursor-pointer appearance-none border border-line bg-paper-2 py-1.5 pr-8 pl-2.5 focus-visible:border-orange focus-visible:outline-none"
+                    >
+                        <option value="">{{ t('projects.page.allTags') }}</option>
+                        <option v-for="[name, n] in tagOptions" :key="name" :value="name">
+                            #{{ name.toLowerCase() }} ({{ n }})
+                        </option>
+                    </select>
+                </span>
+            </p>
         </div>
-      </div>
 
-      <!-- Filter by tag -->
-      <div class="mb-8">
-        <div class="flex flex-wrap gap-2 justify-center">
-          <button @click="filterTag = ''" class="px-3 py-1 text-sm transition-colors duration-200 rounded-sm cursor-pointer"
-            :class="[
-              filterTag === '' ? 'text-white' : 'bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-700 dark:text-gray-300 border border-gray-200/30 dark:border-gray-700/30',
-              activeTab === 'projects' && filterTag === '' ? 'bg-sky-500' : '',
-              activeTab === 'models' && filterTag === '' ? 'bg-sky-500' : ''
-            ]">
-            {{ activeTab === 'projects' ? t.projects.page.all : 'All Models' }}
-          </button>
-          <button v-for="tag in currentTags" :key="tag" @click="filterTag = tag"
-            class="px-3 py-1 text-sm transition-colors duration-200 rounded-sm cursor-pointer"
-            :class="[
-              filterTag === tag ? 'text-white' : 'bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-700 dark:text-gray-300 border border-gray-200/30 dark:border-gray-700/30',
-              activeTab === 'projects' && filterTag === tag ? 'bg-sky-500' : '',
-              activeTab === 'models' && filterTag === tag ? 'bg-sky-500' : ''
-            ]">
-            {{ tag }}
-          </button>
-        </div>
-      </div>
+        <p class="mt-4 text-sm text-muted" aria-live="polite">{{ t('projects.page.count', count) }}</p>
 
-      <!-- Projects/Models grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Software Projects -->
-        <template v-if="activeTab === 'projects'">
-          <ProjectCard v-for="project in filteredProjects" :key="project.id" :project="{
-            id: project.id,
-            title: project.title,
-            description: project.description[currentLanguage],
-            demo: project.demo,
-            github: project.github,
-            image: project.image,
-            tags: project.tags
-          }" />
-        </template>
+        <ul v-if="tab === 'software'" class="divide-y divide-dashed divide-line">
+            <li v-for="project in visibleProjects" :key="project.id">
+                <article class="py-6">
+                    <h2 class="text-lg font-bold">
+                        <router-link :to="`/projects/${project.id}`">{{ project.title }}</router-link>
+                    </h2>
+                    <p class="mt-2 max-w-[68ch]">{{ project.description[lang] }}</p>
+                    <TagList :tags="project.tags" :active="tag" clickable @toggle="toggleTag" />
+                    <p class="mt-3.5 flex flex-wrap gap-x-6 gap-y-1">
+                        <CmdLink :to="`/projects/${project.id}`">{{ t('projects.details') }}</CmdLink>
+                        <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer">
+                            {{ t('projects.source') }}
+                        </a>
+                        <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer">
+                            {{ t('projects.demo') }}
+                        </a>
+                    </p>
+                </article>
+            </li>
+        </ul>
 
-        <!-- 3D Models -->
-        <template v-else>
-          <ModelCard v-for="model in filteredModels" :key="model.id" :model="{
-            id: model.id,
-            title: model.title,
-            description: model.description[currentLanguage],
-            thumbnail: model.thumbnail,
-            stlFile: model.stlFile,
-            tags: model.tags,
-            dimensions: model.dimensions,
-            printSettings: model.printSettings
-          }" />
-        </template>
-      </div>
+        <ul v-else class="divide-y divide-dashed divide-line">
+            <li v-for="model in visibleModels" :key="model.id">
+                <article class="py-6">
+                    <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h2 class="text-lg font-bold">
+                            <router-link :to="`/models/${model.id}`">{{ model.title }}</router-link>
+                        </h2>
+                        <p class="text-sm text-muted">
+                            {{ model.dimensions.width }} &times; {{ model.dimensions.height }} &times;
+                            {{ model.dimensions.depth }} {{ model.dimensions.unit }}
+                        </p>
+                    </header>
+                    <p class="mt-2 max-w-[68ch]">{{ model.description[lang] }}</p>
+                    <TagList :tags="model.tags" :active="tag" clickable @toggle="toggleTag" />
+                    <p class="mt-3.5 flex flex-wrap gap-x-6 gap-y-1">
+                        <CmdLink :to="`/models/${model.id}`">{{ t('models.view') }}</CmdLink>
+                        <a :href="model.stlFile" download>{{ t('models.download') }}</a>
+                    </p>
+                </article>
+            </li>
+        </ul>
 
-      <!-- Empty state -->
-      <div v-if="currentItems.length === 0" class="text-center py-12">
-        <Icon :icon="activeTab === 'projects' ? 'ph:folder-open' : 'ph:cube'" class="w-16 h-16 mx-auto text-gray-400 dark:text-gray-600" />
-        <h3 class="mt-4 text-lg font-medium text-gray-900 dark:text-white">
-          {{ activeTab === 'projects' ? t.projects.page.noProjects : 'No models found' }}
-        </h3>
-        <p class="mt-2 text-gray-600 dark:text-gray-400">
-          {{ activeTab === 'projects' ? t.projects.page.noItemsFound : 'Try adjusting your filter or check back later for new models.' }}
-        </p>
-      </div>
+        <p v-if="count === 0" class="py-12 text-muted">{{ t('projects.page.empty') }}</p>
     </div>
-  </div>
 </template>
