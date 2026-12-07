@@ -4,5 +4,10 @@
         "label": "linkedin",
         "href": "https://www.linkedin.com/in/d%C3%A1vid-csereszny%C3%A9s-623085287/",
         "display": "linkedin.com/in/dávid-cseresznyés"
+    },
+    {
+        "label": "facebook",
+        "href": "https://www.facebook.com/davidcseresznyes05",
+        "display": "facebook.com/davidcseresznyes05"
     }
 ]
