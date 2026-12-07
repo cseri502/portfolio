@@ -1,52 +1,26 @@
 <script setup lang="ts">
-import { watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { useDark, useToggle } from '@vueuse/core'
-import { useLocales, type Language } from './composables/useLocales'
-import Navbar from './components/Navbar.vue'
-import Footer from './components/Footer.vue'
+import { useTemplateRef } from 'vue';
+import SiteHeader from './components/SiteHeader.vue';
+import SiteFooter from './components/SiteFooter.vue';
+import { useI18n } from 'vue-i18n';
 
-const isDark = useDark({
-  selector: 'html',
-  attribute: 'data-theme',
-  valueDark: 'dark',
-  valueLight: 'light',
-});
-const toggleDark = useToggle(isDark)
+const { t } = useI18n();
+const main = useTemplateRef<HTMLElement>('main');
 
-const route = useRoute();
-const { setLanguage } = useLocales();
-
-async function setDefaultLanguage() {
-  const defaultLanguage = navigator.language.split('-')[0] || 'en';
-  setLanguage(defaultLanguage as Language);
+// Hash routing owns the URL fragment, so move focus manually.
+function skipToContent() {
+    main.value?.focus();
 }
-
-onMounted(() => {
-  const savedLanguage = localStorage.getItem('language') as Language;
-
-  if (savedLanguage) {
-    setLanguage(savedLanguage);
-  }
-  else {
-    setDefaultLanguage();
-  }
-})
-
-watch(() => route.path, () => {
-  window.scrollTo(0, 0)
-})
 </script>
 
 <template>
-  <div
-    class="min-h-screen flex flex-col transition-colors duration-300 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-hidden">
-    <Navbar :isDarkMode="isDark" @toggle-dark-mode="() => toggleDark()" />
-
-    <main class="grow relative z-10 font-inter">
-      <router-view />
+    <a
+        href="#main"
+        class="absolute top-[-10rem] left-4 z-30 bg-ink px-4 py-2 text-paper focus:top-4"
+        @click.prevent="skipToContent">{{ t('nav.skip') }}</a>
+    <SiteHeader />
+    <main id="main" ref="main" tabindex="-1" class="pb-20 focus:outline-none">
+        <router-view />
     </main>
-
-    <Footer />
-  </div>
+    <SiteFooter />
 </template>
