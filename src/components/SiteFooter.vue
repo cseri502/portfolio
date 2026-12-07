@@ -12,7 +12,7 @@ function toTop() {
 <template>
     <footer>
         <RetroStripes />
-        <div class="mx-auto flex max-w-page flex-wrap justify-between gap-x-6 gap-y-2 px-5 pt-5 pb-7 text-sm text-muted">
+        <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-6 gap-y-2 px-5 pt-5 pb-7 text-sm text-muted">
             <p>/* {{ t('footer.text') }} */</p>
             <a href="#" @click.prevent="toTop">{{ t('footer.top') }} &uarr;</a>
         </div>

@@ -47,7 +47,7 @@ const count = computed(() =>
 </script>
 
 <template>
-    <div class="mx-auto max-w-page px-5">
+    <div class="mx-auto max-w-4xl px-5">
         <header class="pt-12">
             <PromptLine path="~/projects" command="ls" />
             <h1 class="mt-6 text-[clamp(1.6rem,5vw,2.25rem)] font-bold">{{ t('projects.page.title') }}</h1>

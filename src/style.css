@@ -45,7 +45,6 @@
 
 @theme {
     --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    --container-page: 54rem;
     --radius-*: initial; /* no rounded corners */
 
     --animate-blink: blink 1.1s steps(1) infinite;

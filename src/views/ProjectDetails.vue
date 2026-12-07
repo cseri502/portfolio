@@ -15,7 +15,7 @@ const project = computed(() => projects.find((p) => p.id === Number(route.params
 </script>
 
 <template>
-    <article v-if="project" class="mx-auto max-w-page px-5">
+    <article v-if="project" class="mx-auto max-w-4xl px-5">
         <header class="pt-12">
             <CmdLink to="/projects">{{ t('projects.back') }}</CmdLink>
             <h1 class="mt-6 text-[clamp(1.6rem,5vw,2.25rem)] font-bold">{{ project.title }}</h1>

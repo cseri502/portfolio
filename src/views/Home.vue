@@ -39,7 +39,7 @@ const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === 
 </script>
 
 <template>
-    <div class="mx-auto max-w-page px-5">
+    <div class="mx-auto max-w-4xl px-5">
         <section class="pt-20 pb-4" aria-labelledby="hero-title">
             <PromptLine path="~" command="whoami" />
             <h1 id="hero-title" class="text-[clamp(2rem,7vw,3.5rem)] leading-tight font-bold tracking-tight">

@@ -39,7 +39,7 @@ onClickOutside(header, closeMenu);
     <!-- Small screens: sticky header, links behind a [menu] toggle in a panel capped at the screen height.
          md+: static header, brand + controls on the first row, links on the second. -->
     <header id="site-header" ref="header" class="sticky top-0 z-20 border-b border-line bg-paper md:static">
-        <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
             <router-link to="/" class="font-bold text-ink no-underline hover:bg-transparent hover:text-orange">
                 ~/dávid<span class="text-orange" aria-hidden="true">_</span>
             </router-link>
