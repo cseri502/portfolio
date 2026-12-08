@@ -229,5 +229,12 @@ const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === 
                 </template>
             </dl>
         </section>
+
+        <aside class="mt-24 border-t border-dashed border-line pt-8 text-center" :aria-label="t('snake.teaserLabel')">
+            <p class="text-muted"><span class="text-orange" aria-hidden="true">// </span>{{ t('snake.title') }}</p>
+            <p class="mt-3">
+                <CmdLink to="/snake">{{ t('snake.teaser') }}</CmdLink>
+            </p>
+        </aside>
     </div>
 </template>

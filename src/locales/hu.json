@@ -129,5 +129,22 @@
     "footer": {
         "text": "Készült sok 💖-tel, és némi ☕-val.",
         "top": "vissza a tetejére"
+    },
+    "snake": {
+        "title": "túl messzire görgettél",
+        "intro": "Itt lent nincs semmi. Na jó, egy éhes kígyón kívül semmi. Ha már idáig eljöttél, megetethetnéd.",
+        "label": "Snake játék",
+        "score": "pont",
+        "best": "rekord",
+        "start": "játék",
+        "resume": "folytatás",
+        "restart": "újra",
+        "paused": "SZÜNET",
+        "over": "VÉGE A JÁTÉKNAK",
+        "controls": "nyilak / wasd a mozgáshoz · szóköz a szünethez",
+        "teaser": "játszanál egyet?",
+        "teaserLabel": "Rejtett meglepetés",
+        "heading": "snake",
+        "back": "cd .."
     }
 }

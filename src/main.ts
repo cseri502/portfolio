@@ -24,6 +24,7 @@ const router = createRouter({
             beforeEnter: (to) =>
                 models.some((m) => m.id === Number(to.params.id)) || { path: '/projects', query: { tab: 'models' } },
         },
+        { path: '/snake', component: () => import('./views/Snake.vue') },
         { path: '/:pathMatch(.*)*', redirect: '/' },
     ],
     scrollBehavior(to, _from, savedPosition) {

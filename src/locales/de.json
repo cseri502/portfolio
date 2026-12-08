@@ -129,5 +129,22 @@
     "footer": {
         "text": "Gemacht mit viel 💖 und etwas ☕.",
         "top": "nach oben"
+    },
+    "snake": {
+        "title": "du bist zu weit gescrollt",
+        "intro": "Hier unten gibt es nichts. Na gut, nichts außer einer hungrigen Schlange. Wenn du schon so weit gekommen bist, kannst du sie auch füttern.",
+        "label": "Snake-Spiel",
+        "score": "punkte",
+        "best": "rekord",
+        "start": "spielen",
+        "resume": "weiter",
+        "restart": "nochmal",
+        "paused": "PAUSE",
+        "over": "GAME OVER",
+        "controls": "pfeiltasten / wasd zum Bewegen · Leertaste für Pause",
+        "teaser": "Lust auf ein Spiel?",
+        "teaserLabel": "Easter Egg",
+        "heading": "snake",
+        "back": "cd .."
     }
 }

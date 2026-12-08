@@ -129,5 +129,22 @@
     "footer": {
         "text": "Made with lots of 💖 and some ☕.",
         "top": "back to top"
+    },
+    "snake": {
+        "title": "you've scrolled too far",
+        "intro": "There's nothing down here. Well, nothing except a hungry snake. Since you came all this way, you might as well feed it.",
+        "label": "Snake game",
+        "score": "score",
+        "best": "best",
+        "start": "play",
+        "resume": "resume",
+        "restart": "try again",
+        "paused": "PAUSED",
+        "over": "GAME OVER",
+        "controls": "arrows / wasd to move · space to pause",
+        "teaser": "wanna play?",
+        "teaserLabel": "Easter egg",
+        "heading": "snake",
+        "back": "cd .."
     }
 }
