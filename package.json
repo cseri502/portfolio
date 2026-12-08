@@ -18,9 +18,9 @@
         "tailwindcss": "^4.3.5",
         "three": "^0.176.0",
         "three-stdlib": "^2.36.1",
-        "vue": "^3.5.44",
-        "vue-i18n": "^11.4.25",
-        "vue-router": "^4.6.4"
+        "vue": "^3.5.47",
+        "vue-i18n": "^11.4.26",
+        "vue-router": "^4.6.5"
     },
     "devDependencies": {
         "@intlify/unplugin-vue-i18n": "^11.2.9",
@@ -28,7 +28,7 @@
         "@vitejs/plugin-vue": "^5.2.4",
         "@vue/tsconfig": "^0.7.0",
         "typescript": "~5.7.3",
-        "vite": "^6.4.5",
+        "vite": "^6.4.6",
         "vue-tsc": "^2.2.12"
     },
     "prettier": {
