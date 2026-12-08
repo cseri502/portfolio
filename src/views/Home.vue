@@ -35,6 +35,22 @@ const visibleCertificates = computed(() =>
         .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.name.localeCompare(b.name)),
 );
 
+const CERT_PREVIEW = 5;
+const certsExpanded = ref(false);
+const shownCertificates = computed(() =>
+    certsExpanded.value ? visibleCertificates.value : visibleCertificates.value.slice(0, CERT_PREVIEW),
+);
+const hiddenCertCount = computed(() => visibleCertificates.value.length - CERT_PREVIEW);
+
+function toggleCerts() {
+    certsExpanded.value = !certsExpanded.value;
+    // Collapsing from far down the table would leave the reader below the section.
+    if (!certsExpanded.value) {
+        const title = document.getElementById('certificates-title');
+        if (title && title.getBoundingClientRect().top < 0) title.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
 const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 </script>
 
@@ -177,7 +193,7 @@ const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === 
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-dashed divide-line">
-                        <tr v-for="cert in visibleCertificates" :key="cert.name" class="align-top">
+                        <tr v-for="cert in shownCertificates" :key="cert.name" class="align-top">
                             <td class="w-[6ch] py-2 pr-4 whitespace-nowrap text-orange">{{ cert.year ?? '----' }}</td>
                             <td class="py-2 pr-4">
                                 <a
@@ -194,6 +210,17 @@ const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((p) => p.id === 
                     </tbody>
                 </table>
             </div>
+
+            <p v-if="hiddenCertCount > 0" class="mt-4">
+                <button
+                    type="button"
+                    class="cursor-pointer font-medium text-ink before:text-orange before:content-['>_'] hover:bg-ink hover:text-paper"
+                    :aria-expanded="certsExpanded"
+                    @click="toggleCerts"
+                >
+                    {{ certsExpanded ? t('certificates.showLess') : t('certificates.showAll', { n: hiddenCertCount }) }}
+                </button>
+            </p>
         </section>
 
         <section id="projects" class="pt-18" aria-labelledby="projects-title">

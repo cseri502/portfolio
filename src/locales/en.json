@@ -82,7 +82,9 @@
             "issuer": "issuer"
         },
         "caption": "Certificates. Select a name to open the PDF.",
-        "opensPdf": "(opens PDF)"
+        "opensPdf": "(opens PDF)",
+        "showAll": "ls --all (+{n} more)",
+        "showLess": "show less"
     },
     "projects": {
         "title": "projects",

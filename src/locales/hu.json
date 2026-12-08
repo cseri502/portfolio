@@ -82,7 +82,9 @@
             "issuer": "kiállító"
         },
         "caption": "Tanúsítványok. A névre kattintva megnyílik a PDF.",
-        "opensPdf": "(PDF megnyitása)"
+        "opensPdf": "(PDF megnyitása)",
+        "showAll": "ls --all (+{n} további)",
+        "showLess": "kevesebb"
     },
     "projects": {
         "title": "projektek",

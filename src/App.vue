@@ -16,7 +16,7 @@ function skipToContent() {
 <template>
     <a
         href="#main"
-        class="absolute top-[-10rem] left-4 z-30 bg-ink px-4 py-2 text-paper focus:top-4"
+        class="absolute -top-40 left-4 z-30 bg-ink px-4 py-2 text-paper focus:top-4"
         @click.prevent="skipToContent">{{ t('nav.skip') }}</a>
     <SiteHeader />
     <main id="main" ref="main" tabindex="-1" class="pb-20 focus:outline-none">

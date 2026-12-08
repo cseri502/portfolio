@@ -82,7 +82,9 @@
             "issuer": "aussteller"
         },
         "caption": "Zertifikate. Name auswählen, um das PDF zu öffnen.",
-        "opensPdf": "(öffnet PDF)"
+        "opensPdf": "(öffnet PDF)",
+        "showAll": "ls --all (+{n} weitere)",
+        "showLess": "weniger anzeigen"
     },
     "projects": {
         "title": "projekte",
