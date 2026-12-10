@@ -3,12 +3,12 @@ import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { onClickOutside, onKeyStroke } from '@vueuse/core';
-import { LANGUAGES } from '../i18n';
 import { isDark, toggleDark } from '../theme';
+import LanguageSelect from './LanguageSelect.vue';
 import RetroStripes from './RetroStripes.vue';
 import ToggleChip from './ToggleChip.vue';
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const route = useRoute();
 
 const header = useTemplateRef<HTMLElement>('header');
@@ -36,13 +36,13 @@ onClickOutside(header, closeMenu);
 </script>
 
 <template>
-    <!-- Small screens: sticky header, links behind a [menu] toggle in a panel capped at the screen height.
-         md+: static header, brand + controls on the first row, links on the second. -->
     <header id="site-header" ref="header" class="sticky top-0 z-20 border-b border-line bg-paper md:static">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-3 px-5 py-4 md:gap-x-4">
             <router-link to="/" class="font-bold text-ink no-underline hover:bg-transparent hover:text-orange">
                 ~/dávid<span class="text-orange" aria-hidden="true">_</span>
             </router-link>
+
+            <LanguageSelect class="ml-auto md:text-sm" />
 
             <button
                 type="button"
@@ -77,13 +77,6 @@ onClickOutside(header, closeMenu);
                 <div
                     class="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-3.5 md:border-0 md:pt-0 md:text-sm"
                 >
-                    <ul class="flex flex-wrap gap-2" :aria-label="t('nav.language')">
-                        <li v-for="lang in LANGUAGES" :key="lang">
-                            <ToggleChip :lang="lang" :pressed="locale === lang" @click="locale = lang">
-                                {{ lang }}
-                            </ToggleChip>
-                        </li>
-                    </ul>
                     <ToggleChip :aria-label="t('nav.theme')" :pressed="isDark" @click="toggleDark()">
                         {{ isDark ? t('nav.themeDark') : t('nav.themeLight') }}
                     </ToggleChip>
