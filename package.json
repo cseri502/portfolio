@@ -11,25 +11,25 @@
         "deploy": "pnpm run build && gh-pages -d dist"
     },
     "dependencies": {
-        "@iconify/vue": "^4.3.0",
+        "@iconify/vue": "^5.0.6",
         "@tailwindcss/vite": "^4.3.5",
-        "@vueuse/core": "^12.8.2",
+        "@vueuse/core": "^15.1.0",
         "gh-pages": "^6.3.0",
         "tailwindcss": "^4.3.5",
-        "three": "^0.176.0",
+        "three": "^0.188.0",
         "three-stdlib": "^2.36.1",
-        "vue": "^3.5.47",
-        "vue-i18n": "^11.4.26",
-        "vue-router": "^4.6.5"
+        "vue": "^3.5.48",
+        "vue-i18n": "^11.7.2",
+        "vue-router": "^5.7.7"
     },
     "devDependencies": {
-        "@intlify/unplugin-vue-i18n": "^11.2.9",
-        "@types/three": "^0.176.0",
-        "@vitejs/plugin-vue": "^5.2.4",
-        "@vue/tsconfig": "^0.7.0",
-        "typescript": "~5.7.3",
-        "vite": "^6.4.6",
-        "vue-tsc": "^2.2.12"
+        "@intlify/unplugin-vue-i18n": "^11.3.0",
+        "@types/three": "^0.188.0",
+        "@vitejs/plugin-vue": "^6.1.2",
+        "@vue/tsconfig": "^0.9.1",
+        "typescript": "~7.1.2",
+        "vite": "^8.4.6",
+        "vue-tsc": "^3.4.5"
     },
     "prettier": {
         "semi": true,
